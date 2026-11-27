@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Naim Bouzoumita — Développeur web freelance. Sites vitrines, réservation en ligne et outils de gestion sur mesure.">
+    <script>try{var l=localStorage.getItem('lang');if(l){document.documentElement.lang=l;if(l==='ar')document.documentElement.dir='rtl';}}catch(e){}</script>
     <title>Naim Bouzoumita — Développeur Web</title>
     <link rel="shortcut icon" type="image/png" href="images/logo2.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #070b1a;
@@ -99,7 +100,7 @@
             border-radius: 16px; padding: 16px; backdrop-filter: blur(6px);
         }
         .stat strong { display: block; font-size: 1.8em; font-weight: 800; color: #fff; }
-        .stat span { color: var(--muted); font-size: .8em; line-height: 1.4; display: block; }
+        .stat > span { color: var(--muted); font-size: .8em; line-height: 1.4; display: block; }
 
         /* ---------- Sections ---------- */
         section { padding: 100px 0; }
@@ -241,7 +242,7 @@
 
         .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
         .steps li { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-        .steps span {
+        .steps li > span {
             flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
             font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
         }
@@ -293,6 +294,43 @@
         .foot .socials { margin: 0; }
         .foot .socials a { width: 38px; height: 38px; }
 
+        /* ---------- Sélecteur de langue ---------- */
+        .nav-right { display: flex; align-items: center; gap: 22px; }
+        .lang-switch { position: relative; }
+        .lang-btn {
+            display: flex; align-items: center; gap: 7px; cursor: pointer;
+            background: rgba(255, 255, 255, .05); border: 1px solid var(--line); color: var(--text);
+            font: inherit; font-size: .85em; font-weight: 600; padding: 7px 12px; border-radius: 999px;
+            transition: border-color .3s, background .3s;
+        }
+        .lang-btn:hover, .lang-switch.open .lang-btn { border-color: var(--accent); background: rgba(58, 108, 244, .12); }
+        .lang-btn .caret { font-size: .65em; transition: transform .3s; }
+        .lang-switch.open .caret { transform: rotate(180deg); }
+        .lang-menu {
+            position: absolute; top: calc(100% + 10px); inset-inline-end: 0; min-width: 170px; z-index: 110;
+            list-style: none; background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 6px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .45);
+            opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .2s, visibility .2s;
+        }
+        .lang-switch.open .lang-menu { opacity: 1; visibility: visible; transform: none; }
+        .lang-menu button {
+            width: 100%; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: start;
+            background: none; border: 0; color: var(--muted); font: inherit; font-size: .9em; padding: 9px 12px; border-radius: 10px;
+        }
+        .lang-menu button b { font-size: .75em; color: var(--accent); width: 22px; }
+        .lang-menu button:hover, .lang-menu button.active { background: rgba(58, 108, 244, .15); color: #fff; }
+
+        /* ---------- Arabe (RTL) ---------- */
+        html[dir="rtl"] body, html[dir="rtl"] button, html[dir="rtl"] input,
+        html[dir="rtl"] select, html[dir="rtl"] textarea { font-family: 'Cairo', 'Poppins', sans-serif; }
+        [dir="rtl"] .section-head .kicker, [dir="rtl"] .project-meta .label { letter-spacing: 0; }
+        [dir="rtl"] .hero-grid { justify-content: end; }
+        [dir="rtl"] .browser { direction: ltr; }
+        [dir="rtl"] .tag i, [dir="rtl"] .form-note i { margin-right: 0; margin-left: 4px; }
+        [dir="rtl"] .mini .go { margin-left: 0; margin-right: auto; transform: scaleX(-1); }
+        [dir="rtl"] .contact-line:hover { transform: translateX(-4px); }
+        [dir="rtl"] .contact-line p, [dir="rtl"] .info-list li:last-child { direction: ltr; text-align: right; }
+
         /* ---------- Fond animé ---------- */
         .bg-fx { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
         #bg-canvas { width: 100%; height: 100%; display: block; }
@@ -331,6 +369,7 @@
             .project-meta .btn { width: 100%; justify-content: center; }
         }
         @media (max-width: 600px) {
+            .nav-right { gap: 12px; }
             .field-row { grid-template-columns: 1fr; }
             .contact-form { padding: 20px; }
             .hero .btns .btn { flex: 1 1 100%; justify-content: center; }
@@ -369,14 +408,27 @@
     <header>
         <div class="container nav">
             <a href="#" class="logo"><img src="images/logo2.png" alt="Logo Naim Bouzoumita"></a>
-            <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+            <div class="nav-right">
             <ul class="nav-links" onclick="this.classList.remove('open')">
-                <li><a href="#about">À propos</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#work">Réalisations</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-                <li><a href="#contact" class="nav-cta">Me contacter</a></li>
+                <li><a href="#about"><span data-i18n="nav.about">À propos</span></a></li>
+                <li><a href="#services"><span data-i18n="nav.services">Services</span></a></li>
+                <li><a href="#work"><span data-i18n="nav.work">Réalisations</span></a></li>
+                <li><a href="#certifications"><span data-i18n="nav.certs">Certifications</span></a></li>
+                <li><a href="#contact" class="nav-cta"><span data-i18n="nav.contact">Me contacter</span></a></li>
             </ul>
+            <div class="lang-switch">
+                <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Langue / Language">
+                    <i class="fas fa-globe"></i> <span id="langCur">FR</span> <i class="fas fa-chevron-down caret"></i>
+                </button>
+                <ul class="lang-menu" role="menu">
+                    <li><button type="button" role="menuitem" data-lang="fr"><b>FR</b> Français</button></li>
+                    <li><button type="button" role="menuitem" data-lang="en"><b>EN</b> English</button></li>
+                    <li><button type="button" role="menuitem" data-lang="it"><b>IT</b> Italiano</button></li>
+                    <li><button type="button" role="menuitem" data-lang="ar"><b>AR</b> العربية</button></li>
+                </ul>
+            </div>
+            <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+            </div>
         </div>
     </header>
 
@@ -384,12 +436,12 @@
     <section class="hero">
         <div class="container hero-grid">
             <div>
-                <span class="badge"><span class="dot"></span> Disponible pour de nouveaux projets</span>
-                <h1>Bonjour, je suis Naim<br><span>Développeur Web</span></h1>
-                <p>Je conçois des sites web modernes et des applications sur mesure avec <strong style="color:#fff">React.js</strong> et <strong style="color:#fff">Node.js</strong> : sites vitrines multilingues, réservation en ligne et outils de gestion clients.</p>
+                <span class="badge"><span class="dot"></span> <span data-i18n="hero.badge">Disponible pour de nouveaux projets</span></span>
+                <h1 data-i18n="hero.title">Bonjour, je suis Naim<br><span>Développeur Web</span></h1>
+                <p data-i18n="hero.text">Je conçois des sites web modernes et des applications sur mesure avec <strong style="color:#fff">React.js</strong> et <strong style="color:#fff">Node.js</strong> : sites vitrines multilingues, réservation en ligne et outils de gestion clients.</p>
                 <div class="btns">
-                    <a href="#work" class="btn btn-primary"><i class="fas fa-rocket"></i> Voir mes réalisations</a>
-                    <a href="#contact" class="btn btn-ghost"><i class="fas fa-paper-plane"></i> Me contacter</a>
+                    <a href="#work" class="btn btn-primary"><i class="fas fa-rocket"></i> <span data-i18n="hero.cta1">Voir mes réalisations</span></a>
+                    <a href="#contact" class="btn btn-ghost"><i class="fas fa-paper-plane"></i> <span data-i18n="nav.contact">Me contacter</span></a>
                 </div>
                 <div class="socials">
                     <a href="https://www.linkedin.com/in/bouzommita-naim-3082a8231/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
@@ -398,10 +450,10 @@
                     <a href="https://wa.me/393347457989" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                 </div>
                 <div class="hero-stats">
-                    <div class="stat"><strong>3</strong><span>Projets clients en ligne</span></div>
-                    <div class="stat"><strong>3</strong><span>Langues gérées (FR / EN / AR)</span></div>
-                    <div class="stat"><strong>6+</strong><span>Certifications</span></div>
-                    <div class="stat"><strong>2</strong><span>Pays : Tunisie &amp; Italie</span></div>
+                    <div class="stat"><strong>3</strong><span><span data-i18n="stat.projects">Projets clients en ligne</span></span></div>
+                    <div class="stat"><strong>3</strong><span><span data-i18n="stat.langs">Langues gérées (FR / EN / AR)</span></span></div>
+                    <div class="stat"><strong>6+</strong><span><span data-i18n="nav.certs">Certifications</span></span></div>
+                    <div class="stat"><strong>2</strong><span><span data-i18n="stat.countries">Pays : Tunisie &amp; Italie</span></span></div>
                 </div>
             </div>
         </div>
@@ -411,17 +463,17 @@
     <section id="about">
         <div class="container">
             <div class="section-head reveal">
-                <span class="kicker">À propos</span>
-                <h2>Qui suis-je ?</h2>
+                <span class="kicker"><span data-i18n="nav.about">À propos</span></span>
+                <h2><span data-i18n="about.title">Qui suis-je ?</span></h2>
             </div>
             <div class="about-grid">
                 <div class="about-text reveal">
-                    <p>Je m'appelle <strong>Naim Bouzoumita</strong>, développeur web passionné. Je transforme les besoins réels des entreprises en sites rapides, clairs et faciles à utiliser, du site vitrine au tableau de bord de gestion.</p>
-                    <p>J'ai réalisé des projets pour une <strong>résidence touristique à Zarzis (Tunisie)</strong> et pour un <strong>réseau de cliniques dentaires (Italie / Saint-Marin)</strong> : site multilingue, simulateur de tarifs, prise de rendez-vous en ligne et automatisation des rappels.</p>
-                    <p>Mon objectif : des sites qui apportent des clients, pas seulement de jolies pages.</p>
+                    <p data-i18n="about.p1">Je m'appelle <strong>Naim Bouzoumita</strong>, développeur web passionné. Je transforme les besoins réels des entreprises en sites rapides, clairs et faciles à utiliser, du site vitrine au tableau de bord de gestion.</p>
+                    <p data-i18n="about.p2">J'ai réalisé des projets pour une <strong>résidence touristique à Zarzis (Tunisie)</strong> et pour un <strong>réseau de cliniques dentaires (Italie / Saint-Marin)</strong> : site multilingue, simulateur de tarifs, prise de rendez-vous en ligne et automatisation des rappels.</p>
+                    <p><span data-i18n="about.p3">Mon objectif : des sites qui apportent des clients, pas seulement de jolies pages.</span></p>
                     <ul class="info-list">
-                        <li><i class="fas fa-map-marker-alt"></i> Tunisie · Italie (travail à distance)</li>
-                        <li><i class="fas fa-language"></i> Français, Arabe, Italien, Anglais</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-i18n="about.loc">Tunisie · Italie (travail à distance)</span></li>
+                        <li><i class="fas fa-language"></i> <span data-i18n="about.langs">Français, Arabe, Italien, Anglais</span></li>
                         <li><i class="fas fa-envelope"></i> Bouzoumita_Naim@outlook.com</li>
                     </ul>
                 </div>
@@ -435,24 +487,24 @@
                         </div>
                     </div>
                     <div class="skill-group">
-                        <h4><i class="fas fa-server"></i> Back-end &amp; données</h4>
+                        <h4><i class="fas fa-server"></i> <span data-i18n="skills.back">Back-end &amp; données</span></h4>
                         <div class="tags">
                             <span class="tag"><i class="fab fa-node-js"></i> Node.js</span><span class="tag">Express.js</span><span class="tag">API REST</span>
                             <span class="tag">MongoDB</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span>
-                            <span class="tag">Authentification JWT</span><span class="tag"><i class="fab fa-python"></i> Python</span><span class="tag">Réservations &amp; paiements</span>
+                            <span class="tag"><span data-i18n="tag.jwt">Authentification JWT</span></span><span class="tag"><i class="fab fa-python"></i> Python</span><span class="tag"><span data-i18n="tag.pay">Réservations &amp; paiements</span></span>
                         </div>
                     </div>
                     <div class="skill-group">
-                        <h4><i class="fas fa-tools"></i> Outils &amp; déploiement</h4>
+                        <h4><i class="fas fa-tools"></i> <span data-i18n="skills.tools">Outils &amp; déploiement</span></h4>
                         <div class="tags">
                             <span class="tag"><i class="fab fa-github"></i> Git &amp; GitHub</span><span class="tag">Vercel</span><span class="tag">Render</span><span class="tag">Netlify</span>
-                            <span class="tag">npm</span><span class="tag">SEO</span><span class="tag">Sites multilingues</span><span class="tag">Nom de domaine</span>
+                            <span class="tag">npm</span><span class="tag">SEO</span><span class="tag"><span data-i18n="tag.multi">Sites multilingues</span></span><span class="tag"><span data-i18n="tag.domain">Nom de domaine</span></span>
                         </div>
                     </div>
                     <div class="skill-group">
-                        <h4><i class="fas fa-shield-alt"></i> Autres</h4>
+                        <h4><i class="fas fa-shield-alt"></i> <span data-i18n="skills.other">Autres</span></h4>
                         <div class="tags">
-                            <span class="tag">Cybersécurité (bases)</span><span class="tag">Intégration WhatsApp</span><span class="tag">Automatisation</span>
+                            <span class="tag"><span data-i18n="tag.cyber">Cybersécurité (bases)</span></span><span class="tag"><span data-i18n="tag.wa">Intégration WhatsApp</span></span><span class="tag"><span data-i18n="tag.auto">Automatisation</span></span>
                         </div>
                     </div>
                 </div>
@@ -464,29 +516,29 @@
     <section id="services" class="alt">
         <div class="container">
             <div class="section-head reveal">
-                <span class="kicker">Services</span>
-                <h2>Ce que je peux faire pour vous</h2>
+                <span class="kicker"><span data-i18n="nav.services">Services</span></span>
+                <h2><span data-i18n="services.title">Ce que je peux faire pour vous</span></h2>
             </div>
             <div class="services-grid">
                 <div class="service reveal">
                     <div class="ico"><i class="fas fa-laptop-code"></i></div>
-                    <h3>Site vitrine</h3>
-                    <p>Un site moderne, rapide et adapté au mobile pour présenter votre activité, en une ou plusieurs langues.</p>
+                    <h3><span data-i18n="svc1.t">Site vitrine</span></h3>
+                    <p><span data-i18n="svc1.d">Un site moderne, rapide et adapté au mobile pour présenter votre activité, en une ou plusieurs langues.</span></p>
                 </div>
                 <div class="service reveal">
                     <div class="ico"><i class="fas fa-calendar-check"></i></div>
-                    <h3>Réservation en ligne</h3>
-                    <p>Prise de rendez-vous, choix de créneaux, simulateur de prix et demandes envoyées par WhatsApp ou e-mail.</p>
+                    <h3><span data-i18n="svc2.t">Réservation en ligne</span></h3>
+                    <p><span data-i18n="svc2.d">Prise de rendez-vous, choix de créneaux, simulateur de prix et demandes envoyées par WhatsApp ou e-mail.</span></p>
                 </div>
                 <div class="service reveal">
                     <div class="ico"><i class="fas fa-chart-line"></i></div>
-                    <h3>Outils de gestion</h3>
-                    <p>Tableaux de bord, suivi des demandes clients, statistiques et rappels automatiques.</p>
+                    <h3><span data-i18n="svc3.t">Outils de gestion</span></h3>
+                    <p><span data-i18n="svc3.d">Tableaux de bord, suivi des demandes clients, statistiques et rappels automatiques.</span></p>
                 </div>
                 <div class="service reveal">
                     <div class="ico"><i class="fas fa-search"></i></div>
-                    <h3>SEO &amp; mise en ligne</h3>
-                    <p>Référencement de base, hébergement, nom de domaine et maintenance de votre site.</p>
+                    <h3><span data-i18n="svc4.t">SEO &amp; mise en ligne</span></h3>
+                    <p><span data-i18n="svc4.d">Référencement de base, hébergement, nom de domaine et maintenance de votre site.</span></p>
                 </div>
             </div>
         </div>
@@ -496,9 +548,9 @@
     <section id="work">
         <div class="container">
             <div class="section-head reveal">
-                <span class="kicker">Réalisations</span>
-                <h2>Projets clients</h2>
-                <p>Des projets réels, en ligne et utilisés par des entreprises.</p>
+                <span class="kicker"><span data-i18n="nav.work">Réalisations</span></span>
+                <h2><span data-i18n="work.title">Projets clients</span></h2>
+                <p><span data-i18n="work.sub">Des projets réels, en ligne et utilisés par des entreprises.</span></p>
             </div>
 
             <!-- Résidence Ilyès -->
@@ -508,20 +560,20 @@
                     <div class="browser-body"><img src="images/booking.png" alt="Aperçu du site Résidence Ilyès"></div>
                 </a>
                 <div class="project-meta">
-                    <span class="label">Site vitrine · Tourisme</span>
+                    <span class="label"><span data-i18n="p1.label">Site vitrine · Tourisme</span></span>
                     <h3>Résidence Ilyès</h3>
-                    <p class="where"><i class="fas fa-map-marker-alt"></i> Zarzis, Tunisie</p>
-                    <p>Site officiel d'une résidence de 12 appartements avec piscine et vue mer. Le site présente la résidence et permet aux clients d'estimer le prix de leur séjour avant de réserver.</p>
+                    <p class="where"><i class="fas fa-map-marker-alt"></i> <span data-i18n="p1.where">Zarzis, Tunisie</span></p>
+                    <p><span data-i18n="p1.desc">Site officiel d'une résidence de 12 appartements avec piscine et vue mer. Le site présente la résidence et permet aux clients d'estimer le prix de leur séjour avant de réserver.</span></p>
                     <ul class="features">
-                        <li><i class="fas fa-check"></i> Site trilingue : Français, Anglais, Arabe</li>
-                        <li><i class="fas fa-check"></i> Simulateur de tarifs par nuit selon les dates et la vue</li>
-                        <li><i class="fas fa-check"></i> Demande de réservation envoyée directement sur WhatsApp</li>
-                        <li><i class="fas fa-check"></i> Galerie photos, guide du séjour, page de la région</li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="p1.f1">Site trilingue : Français, Anglais, Arabe</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="p1.f2">Simulateur de tarifs par nuit selon les dates et la vue</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="p1.f3">Demande de réservation envoyée directement sur WhatsApp</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="p1.f4">Galerie photos, guide du séjour, page de la région</span></li>
                     </ul>
                     <div class="tags">
-                        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Multilingue</span><span class="tag">SEO</span>
+                        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag"><span data-i18n="tag.multilingue">Multilingue</span></span><span class="tag">SEO</span>
                     </div>
-                    <a href="https://www.residenceilyes.com/" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Voir le site</a>
+                    <a href="https://www.residenceilyes.com/" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> <span data-i18n="btn.site">Voir le site</span></a>
                 </div>
             </article>
 
@@ -546,20 +598,20 @@
                     </div>
                 </a>
                 <div class="project-meta">
-                    <span class="label">Application web · Santé</span>
-                    <h3>Il Mondo del Sorriso<br>Gestion des demandes</h3>
-                    <p class="where"><i class="fas fa-map-marker-alt"></i> Cliniques dentaires, Saint-Marin / Italie</p>
-                    <p>Outil interne pour gérer les demandes de patients venant de Google, Meta, Instagram ou du bouche-à-oreille, et transformer ces demandes en rendez-vous.</p>
+                    <span class="label"><span data-i18n="p2.label">Application web · Santé</span></span>
+                    <h3 data-i18n="p2.title">Il Mondo del Sorriso<br>Gestion des demandes</h3>
+                    <p class="where"><i class="fas fa-map-marker-alt"></i> <span data-i18n="p.where.dental">Cliniques dentaires, Saint-Marin / Italie</span></p>
+                    <p><span data-i18n="p2.desc">Outil interne pour gérer les demandes de patients venant de Google, Meta, Instagram ou du bouche-à-oreille, et transformer ces demandes en rendez-vous.</span></p>
                     <ul class="features">
-                        <li><i class="fas fa-check"></i> Tableau de bord : tendance sur 14 jours, conversion par canal, coût par rendez-vous</li>
-                        <li><i class="fas fa-check"></i> Saisie des demandes par clinique, canal et type de soin</li>
-                        <li><i class="fas fa-check"></i> Recherche, filtres et export CSV</li>
-                        <li><i class="fas fa-check"></i> Rappels automatiques par WhatsApp, SMS ou e-mail</li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="p2.f1">Tableau de bord : tendance sur 14 jours, conversion par canal, coût par rendez-vous</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="p2.f2">Saisie des demandes par clinique, canal et type de soin</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="p2.f3">Recherche, filtres et export CSV</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="p2.f4">Rappels automatiques par WhatsApp, SMS ou e-mail</span></li>
                     </ul>
                     <div class="tags">
-                        <span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Dashboard</span><span class="tag">Automatisation</span><span class="tag">Render</span>
+                        <span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Dashboard</span><span class="tag"><span data-i18n="tag.auto">Automatisation</span></span><span class="tag">Render</span>
                     </div>
-                    <a href="https://projet-hlwc.onrender.com/" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Voir la démo</a>
+                    <a href="https://projet-hlwc.onrender.com/" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> <span data-i18n="btn.demo">Voir la démo</span></a>
                 </div>
             </article>
 
@@ -580,20 +632,20 @@
                     </div>
                 </a>
                 <div class="project-meta">
-                    <span class="label">Réservation en ligne · Santé</span>
-                    <h3>Il Mondo del Sorriso<br>Prise de rendez-vous</h3>
-                    <p class="where"><i class="fas fa-map-marker-alt"></i> Cliniques dentaires, Saint-Marin / Italie</p>
-                    <p>Page publique où les patients réservent eux-mêmes un rendez-vous, reliée à l'outil de gestion des demandes.</p>
+                    <span class="label"><span data-i18n="p3.label">Réservation en ligne · Santé</span></span>
+                    <h3 data-i18n="p3.title">Il Mondo del Sorriso<br>Prise de rendez-vous</h3>
+                    <p class="where"><i class="fas fa-map-marker-alt"></i> <span data-i18n="p.where.dental">Cliniques dentaires, Saint-Marin / Italie</span></p>
+                    <p><span data-i18n="p3.desc">Page publique où les patients réservent eux-mêmes un rendez-vous, reliée à l'outil de gestion des demandes.</span></p>
                     <ul class="features">
-                        <li><i class="fas fa-check"></i> Choix de la clinique</li>
-                        <li><i class="fas fa-check"></i> Grille de créneaux : libres, occupés, sélectionné</li>
-                        <li><i class="fas fa-check"></i> Formulaire de confirmation avec type de soin</li>
-                        <li><i class="fas fa-check"></i> Confirmation immédiate à l'écran</li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="p3.f1">Choix de la clinique</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="p3.f2">Grille de créneaux : libres, occupés, sélectionné</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="p3.f3">Formulaire de confirmation avec type de soin</span></li>
+                        <li><i class="fas fa-check"></i> <span data-i18n="p3.f4">Confirmation immédiate à l'écran</span></li>
                     </ul>
                     <div class="tags">
-                        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">API</span><span class="tag">Réservation</span>
+                        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">API</span><span class="tag"><span data-i18n="tag.booking">Réservation</span></span>
                     </div>
-                    <a href="https://projet-hlwc.onrender.com/prenota.html" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Voir la page</a>
+                    <a href="https://projet-hlwc.onrender.com/prenota.html" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> <span data-i18n="btn.page">Voir la page</span></a>
                 </div>
             </article>
         </div>
@@ -603,29 +655,29 @@
     <section id="certifications" class="alt">
         <div class="container">
             <div class="section-head reveal">
-                <span class="kicker">Formation</span>
-                <h2>Certifications &amp; mini-projets</h2>
+                <span class="kicker"><span data-i18n="certs.kicker">Formation</span></span>
+                <h2><span data-i18n="certs.title">Certifications &amp; mini-projets</span></h2>
             </div>
 
-            <h3 class="sub-title reveal"><i class="fas fa-award"></i> Certifications</h3>
+            <h3 class="sub-title reveal"><i class="fas fa-award"></i> <span data-i18n="nav.certs">Certifications</span></h3>
             <div class="cert-grid">
-                <div class="cert reveal"><img src="images/web.png" alt=""><div><h4>Développement web</h4><p>Certification</p></div></div>
-                <div class="cert reveal"><img src="images/htmlcss.png" alt=""><div><h4>HTML &amp; CSS</h4><p>Certification</p></div></div>
-                <div class="cert reveal"><img src="images/python.png" alt=""><div><h4>Introduction à Python</h4><p>Certification</p></div></div>
-                <div class="cert reveal"><img src="images/cyber.png" alt=""><div><h4>Introduction à la cybersécurité</h4><p>Certification</p></div></div>
-                <div class="cert reveal"><img src="images/coding.png" alt=""><div><h4>Programmation générale</h4><p>Certification</p></div></div>
-                <div class="cert reveal"><img src="images/dev.png" alt=""><div><h4>Développement web &amp; rédaction</h4><p>Certification</p></div></div>
+                <div class="cert reveal"><img src="images/web.png" alt=""><div><h4><span data-i18n="cert1">Développement web</span></h4><p><span data-i18n="cert.label">Certification</span></p></div></div>
+                <div class="cert reveal"><img src="images/htmlcss.png" alt=""><div><h4>HTML &amp; CSS</h4><p><span data-i18n="cert.label">Certification</span></p></div></div>
+                <div class="cert reveal"><img src="images/python.png" alt=""><div><h4><span data-i18n="cert3">Introduction à Python</span></h4><p><span data-i18n="cert.label">Certification</span></p></div></div>
+                <div class="cert reveal"><img src="images/cyber.png" alt=""><div><h4><span data-i18n="cert4">Introduction à la cybersécurité</span></h4><p><span data-i18n="cert.label">Certification</span></p></div></div>
+                <div class="cert reveal"><img src="images/coding.png" alt=""><div><h4><span data-i18n="cert5">Programmation générale</span></h4><p><span data-i18n="cert.label">Certification</span></p></div></div>
+                <div class="cert reveal"><img src="images/dev.png" alt=""><div><h4><span data-i18n="cert6">Développement web &amp; rédaction</span></h4><p><span data-i18n="cert.label">Certification</span></p></div></div>
             </div>
 
             <div class="mini-grid">
                 <a href="./sudoku-final/sudoku-final.html" target="_blank" class="mini reveal">
                     <img src="images/sud.png" alt="Jeu de Sudoku">
-                    <div><h4>Jeu de Sudoku</h4><p>JavaScript · logique de jeu, musique, écran de fin</p></div>
+                    <div><h4><span data-i18n="mini1.t">Jeu de Sudoku</span></h4><p><span data-i18n="mini1.d">JavaScript · logique de jeu, musique, écran de fin</span></p></div>
                     <i class="fas fa-arrow-right go"></i>
                 </a>
                 <a href="./calcul/calculatrice.html" target="_blank" class="mini reveal">
                     <img src="images/calc4.png" alt="Calculatrice">
-                    <div><h4>Calculatrice</h4><p>HTML · CSS · JavaScript</p></div>
+                    <div><h4><span data-i18n="mini2.t">Calculatrice</span></h4><p>HTML · CSS · JavaScript</p></div>
                     <i class="fas fa-arrow-right go"></i>
                 </a>
             </div>
@@ -636,45 +688,45 @@
     <section id="contact">
         <div class="container">
             <div class="section-head reveal">
-                <span class="kicker">Contact</span>
-                <h2>Travaillons ensemble</h2>
-                <p>Décrivez votre projet en quelques lignes : je vous réponds sous 24 h avec une première proposition.</p>
+                <span class="kicker"><span data-i18n="contact.kicker">Contact</span></span>
+                <h2><span data-i18n="contact.title">Travaillons ensemble</span></h2>
+                <p><span data-i18n="contact.sub">Décrivez votre projet en quelques lignes : je vous réponds sous 24 h avec une première proposition.</span></p>
             </div>
 
             <!-- Étapes -->
             <ol class="steps reveal">
-                <li><span>1</span><div><h4>Vous décrivez votre besoin</h4><p>Type de site, objectif, délai.</p></div></li>
-                <li><span>2</span><div><h4>Je réponds sous 24 h</h4><p>Questions, conseils et devis gratuit.</p></div></li>
-                <li><span>3</span><div><h4>Réalisation &amp; mise en ligne</h4><p>Suivi à chaque étape, puis maintenance.</p></div></li>
+                <li><span>1</span><div><h4><span data-i18n="step1.t">Vous décrivez votre besoin</span></h4><p><span data-i18n="step1.d">Type de site, objectif, délai.</span></p></div></li>
+                <li><span>2</span><div><h4><span data-i18n="step2.t">Je réponds sous 24 h</span></h4><p><span data-i18n="step2.d">Questions, conseils et devis gratuit.</span></p></div></li>
+                <li><span>3</span><div><h4><span data-i18n="step3.t">Réalisation &amp; mise en ligne</span></h4><p><span data-i18n="step3.d">Suivi à chaque étape, puis maintenance.</span></p></div></li>
             </ol>
 
             <div class="contact-layout">
                 <!-- Formulaire -->
                 <form class="contact-form reveal" id="projectForm" novalidate>
-                    <h3><i class="fas fa-paper-plane"></i> Demande de projet</h3>
+                    <h3><i class="fas fa-paper-plane"></i> <span data-i18n="form.title">Demande de projet</span></h3>
                     <div class="field-row">
-                        <label>Votre nom
-                            <input type="text" id="pName" autocomplete="name" placeholder="Ex. Marco Rossi" required>
+                        <label><span data-i18n="form.name">Votre nom</span>
+                            <input type="text" id="pName" autocomplete="name" placeholder="Ex. Marco Rossi" data-i18n-ph="ph.name" required>
                         </label>
-                        <label>Type de projet
+                        <label><span data-i18n="form.type">Type de projet</span>
                             <select id="pType">
-                                <option>Site vitrine</option>
-                                <option>Réservation en ligne</option>
-                                <option>Outil de gestion / tableau de bord</option>
-                                <option>Refonte d'un site existant</option>
-                                <option>Autre</option>
+                                <option data-i18n="svc1.t">Site vitrine</option>
+                                <option data-i18n="svc2.t">Réservation en ligne</option>
+                                <option data-i18n="opt.tool">Outil de gestion / tableau de bord</option>
+                                <option data-i18n="opt.redesign">Refonte d'un site existant</option>
+                                <option data-i18n="opt.other">Autre</option>
                             </select>
                         </label>
                     </div>
-                    <label>Votre message
-                        <textarea id="pMessage" rows="5" placeholder="Parlez-moi de votre activité et de ce que vous souhaitez…" required></textarea>
+                    <label><span data-i18n="form.msg">Votre message</span>
+                        <textarea id="pMessage" rows="5" placeholder="Parlez-moi de votre activité et de ce que vous souhaitez…" data-i18n-ph="ph.msg" required></textarea>
                     </label>
                     <p class="form-error" id="pError" role="alert"></p>
                     <div class="send-btns">
-                        <button type="button" class="btn btn-wa" data-send="wa"><i class="fab fa-whatsapp"></i> Envoyer sur WhatsApp</button>
-                        <button type="button" class="btn btn-ghost" data-send="mail"><i class="fas fa-envelope"></i> Envoyer par e-mail</button>
+                        <button type="button" class="btn btn-wa" data-send="wa"><i class="fab fa-whatsapp"></i> <span data-i18n="form.wa">Envoyer sur WhatsApp</span></button>
+                        <button type="button" class="btn btn-ghost" data-send="mail"><i class="fas fa-envelope"></i> <span data-i18n="form.mail">Envoyer par e-mail</span></button>
                     </div>
-                    <p class="form-note"><i class="fas fa-lock"></i> Votre message s'ouvre dans WhatsApp ou votre messagerie : vous le vérifiez avant de l'envoyer.</p>
+                    <p class="form-note"><i class="fas fa-lock"></i> <span data-i18n="form.note">Votre message s'ouvre dans WhatsApp ou votre messagerie : vous le vérifiez avant de l'envoyer.</span></p>
                 </form>
 
                 <!-- Coordonnées -->
@@ -683,15 +735,15 @@
                         <i class="fab fa-whatsapp"></i><div><h4>WhatsApp</h4><p>+39 334 745 7989</p></div>
                     </a>
                     <a href="tel:+393347457989" class="contact-line">
-                        <i class="fas fa-phone"></i><div><h4>Téléphone</h4><p>+39 334 745 7989</p></div>
+                        <i class="fas fa-phone"></i><div><h4><span data-i18n="contact.phone">Téléphone</span></h4><p>+39 334 745 7989</p></div>
                     </a>
                     <a href="mailto:Bouzoumita_Naim@outlook.com" class="contact-line">
-                        <i class="fas fa-envelope"></i><div><h4>E-mail</h4><p>Bouzoumita_Naim@outlook.com</p></div>
+                        <i class="fas fa-envelope"></i><div><h4><span data-i18n="contact.email">E-mail</span></h4><p>Bouzoumita_Naim@outlook.com</p></div>
                     </a>
                     <a href="https://www.linkedin.com/in/bouzommita-naim-3082a8231/" target="_blank" rel="noopener" class="contact-line">
                         <i class="fab fa-linkedin"></i><div><h4>LinkedIn</h4><p>Bouzoumita Naim</p></div>
                     </a>
-                    <div class="availability"><span class="dot"></span> Réponse en moins de 24 h · FR · IT · EN · AR</div>
+                    <div class="availability"><span class="dot"></span> <span data-i18n="contact.avail">Réponse en moins de 24 h · FR · IT · EN · AR</span></div>
                 </aside>
             </div>
         </div>
@@ -699,7 +751,7 @@
 
     <footer>
         <div class="container foot">
-            <p>© <span id="year">2026</span> <b>Naim Bouzoumita</b> · Développeur Web</p>
+            <p>© <span id="year">2026</span> <b>Naim Bouzoumita</b> · <span data-i18n="footer.role">Développeur Web</span></p>
             <div class="socials">
                 <a href="https://www.linkedin.com/in/bouzommita-naim-3082a8231/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                 <a href="https://www.facebook.com/naizo.zo" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -710,6 +762,42 @@
     </footer>
 
     <script>
+        // ---------- Traductions (FR / EN / IT / AR) ----------
+        const I18N = {"fr": {"nav.about": "À propos", "nav.services": "Services", "nav.work": "Réalisations", "nav.certs": "Certifications", "nav.contact": "Me contacter", "hero.badge": "Disponible pour de nouveaux projets", "hero.cta1": "Voir mes réalisations", "stat.projects": "Projets clients en ligne", "stat.langs": "Langues gérées (FR / EN / AR)", "stat.countries": "Pays : Tunisie &amp; Italie", "about.title": "Qui suis-je ?", "about.p3": "Mon objectif : des sites qui apportent des clients, pas seulement de jolies pages.", "about.loc": "Tunisie · Italie (travail à distance)", "about.langs": "Français, Arabe, Italien, Anglais", "skills.back": "Back-end &amp; données", "skills.tools": "Outils &amp; déploiement", "skills.other": "Autres", "tag.jwt": "Authentification JWT", "tag.pay": "Réservations &amp; paiements", "tag.multi": "Sites multilingues", "tag.domain": "Nom de domaine", "tag.cyber": "Cybersécurité (bases)", "tag.wa": "Intégration WhatsApp", "tag.auto": "Automatisation", "tag.multilingue": "Multilingue", "tag.booking": "Réservation", "services.title": "Ce que je peux faire pour vous", "svc1.t": "Site vitrine", "svc1.d": "Un site moderne, rapide et adapté au mobile pour présenter votre activité, en une ou plusieurs langues.", "svc2.t": "Réservation en ligne", "svc2.d": "Prise de rendez-vous, choix de créneaux, simulateur de prix et demandes envoyées par WhatsApp ou e-mail.", "svc3.t": "Outils de gestion", "svc3.d": "Tableaux de bord, suivi des demandes clients, statistiques et rappels automatiques.", "svc4.t": "SEO &amp; mise en ligne", "svc4.d": "Référencement de base, hébergement, nom de domaine et maintenance de votre site.", "work.title": "Projets clients", "work.sub": "Des projets réels, en ligne et utilisés par des entreprises.", "p1.label": "Site vitrine · Tourisme", "p1.where": "Zarzis, Tunisie", "p1.desc": "Site officiel d'une résidence de 12 appartements avec piscine et vue mer. Le site présente la résidence et permet aux clients d'estimer le prix de leur séjour avant de réserver.", "p1.f1": "Site trilingue : Français, Anglais, Arabe", "p1.f2": "Simulateur de tarifs par nuit selon les dates et la vue", "p1.f3": "Demande de réservation envoyée directement sur WhatsApp", "p1.f4": "Galerie photos, guide du séjour, page de la région", "btn.site": "Voir le site", "p2.label": "Application web · Santé", "p.where.dental": "Cliniques dentaires, Saint-Marin / Italie", "p2.desc": "Outil interne pour gérer les demandes de patients venant de Google, Meta, Instagram ou du bouche-à-oreille, et transformer ces demandes en rendez-vous.", "p2.f1": "Tableau de bord : tendance sur 14 jours, conversion par canal, coût par rendez-vous", "p2.f2": "Saisie des demandes par clinique, canal et type de soin", "p2.f3": "Recherche, filtres et export CSV", "p2.f4": "Rappels automatiques par WhatsApp, SMS ou e-mail", "btn.demo": "Voir la démo", "p3.label": "Réservation en ligne · Santé", "p3.desc": "Page publique où les patients réservent eux-mêmes un rendez-vous, reliée à l'outil de gestion des demandes.", "p3.f1": "Choix de la clinique", "p3.f2": "Grille de créneaux : libres, occupés, sélectionné", "p3.f3": "Formulaire de confirmation avec type de soin", "p3.f4": "Confirmation immédiate à l'écran", "btn.page": "Voir la page", "certs.kicker": "Formation", "certs.title": "Certifications &amp; mini-projets", "cert.label": "Certification", "cert1": "Développement web", "cert3": "Introduction à Python", "cert4": "Introduction à la cybersécurité", "cert5": "Programmation générale", "cert6": "Développement web &amp; rédaction", "mini1.t": "Jeu de Sudoku", "mini1.d": "JavaScript · logique de jeu, musique, écran de fin", "mini2.t": "Calculatrice", "contact.kicker": "Contact", "contact.title": "Travaillons ensemble", "contact.sub": "Décrivez votre projet en quelques lignes : je vous réponds sous 24 h avec une première proposition.", "step1.t": "Vous décrivez votre besoin", "step1.d": "Type de site, objectif, délai.", "step2.t": "Je réponds sous 24 h", "step2.d": "Questions, conseils et devis gratuit.", "step3.t": "Réalisation &amp; mise en ligne", "step3.d": "Suivi à chaque étape, puis maintenance.", "form.title": "Demande de projet", "opt.tool": "Outil de gestion / tableau de bord", "opt.redesign": "Refonte d'un site existant", "opt.other": "Autre", "form.wa": "Envoyer sur WhatsApp", "form.mail": "Envoyer par e-mail", "form.note": "Votre message s'ouvre dans WhatsApp ou votre messagerie : vous le vérifiez avant de l'envoyer.", "contact.phone": "Téléphone", "contact.email": "E-mail", "contact.avail": "Réponse en moins de 24 h · FR · IT · EN · AR", "footer.role": "Développeur Web", "form.name": "Votre nom", "form.type": "Type de projet", "form.msg": "Votre message", "ph.name": "Ex. Marco Rossi", "ph.msg": "Parlez-moi de votre activité et de ce que vous souhaitez…", "doc.title": "Naim Bouzoumita — Développeur Web", "err.required": "Merci d’indiquer votre nom et votre message.", "msg.hello": "Bonjour Naim,", "msg.project": "Projet", "msg.subject": "Demande de projet", "hero.title": "Bonjour, je suis Naim<br><span>Développeur Web</span>", "hero.text": "Je conçois des sites web modernes et des applications sur mesure avec <strong style=\"color:#fff\">React.js</strong> et <strong style=\"color:#fff\">Node.js</strong> : sites vitrines multilingues, réservation en ligne et outils de gestion clients.", "about.p1": "Je m'appelle <strong>Naim Bouzoumita</strong>, développeur web passionné. Je transforme les besoins réels des entreprises en sites rapides, clairs et faciles à utiliser, du site vitrine au tableau de bord de gestion.", "about.p2": "J'ai réalisé des projets pour une <strong>résidence touristique à Zarzis (Tunisie)</strong> et pour un <strong>réseau de cliniques dentaires (Italie / Saint-Marin)</strong> : site multilingue, simulateur de tarifs, prise de rendez-vous en ligne et automatisation des rappels.", "p2.title": "Il Mondo del Sorriso<br>Gestion des demandes", "p3.title": "Il Mondo del Sorriso<br>Prise de rendez-vous"}, "en": {"nav.about": "About", "nav.services": "Services", "nav.work": "Work", "nav.certs": "Certifications", "nav.contact": "Contact me", "hero.badge": "Available for new projects", "hero.cta1": "See my work", "stat.projects": "Live client projects", "stat.langs": "Languages handled (FR / EN / AR)", "stat.countries": "Countries: Tunisia &amp; Italy", "about.title": "Who am I?", "about.p3": "My goal: websites that bring in customers, not just pretty pages.", "about.loc": "Tunisia · Italy (remote work)", "about.langs": "French, Arabic, Italian, English", "skills.back": "Back-end &amp; data", "skills.tools": "Tools &amp; deployment", "skills.other": "Other", "tag.jwt": "JWT authentication", "tag.pay": "Bookings &amp; payments", "tag.multi": "Multilingual sites", "tag.domain": "Domain name", "tag.cyber": "Cybersecurity (basics)", "tag.wa": "WhatsApp integration", "tag.auto": "Automation", "tag.multilingue": "Multilingual", "tag.booking": "Booking", "services.title": "What I can do for you", "svc1.t": "Business website", "svc1.d": "A modern, fast, mobile-friendly website to showcase your business, in one or more languages.", "svc2.t": "Online booking", "svc2.d": "Appointment booking, time slots, price simulator and requests sent via WhatsApp or email.", "svc3.t": "Management tools", "svc3.d": "Dashboards, client request tracking, statistics and automatic reminders.", "svc4.t": "SEO &amp; launch", "svc4.d": "Basic SEO, hosting, domain name and website maintenance.", "work.title": "Client projects", "work.sub": "Real projects, live and used by businesses.", "p1.label": "Business website · Tourism", "p1.where": "Zarzis, Tunisia", "p1.desc": "Official website of a residence with 12 apartments, a pool and sea views. It presents the residence and lets guests estimate the price of their stay before booking.", "p1.f1": "Trilingual site: French, English, Arabic", "p1.f2": "Nightly price simulator based on dates and view", "p1.f3": "Booking requests sent straight to WhatsApp", "p1.f4": "Photo gallery, stay guide, local area page", "btn.site": "Visit the site", "p2.label": "Web app · Healthcare", "p.where.dental": "Dental clinics, San Marino / Italy", "p2.desc": "Internal tool to manage patient requests coming from Google, Meta, Instagram or word of mouth, and turn them into appointments.", "p2.f1": "Dashboard: 14-day trend, conversion by channel, cost per appointment", "p2.f2": "Requests logged by clinic, channel and treatment", "p2.f3": "Search, filters and CSV export", "p2.f4": "Automatic reminders via WhatsApp, SMS or email", "btn.demo": "View the demo", "p3.label": "Online booking · Healthcare", "p3.desc": "Public page where patients book their own appointment, connected to the request management tool.", "p3.f1": "Clinic selection", "p3.f2": "Slot grid: free, booked, selected", "p3.f3": "Confirmation form with treatment type", "p3.f4": "Instant on-screen confirmation", "btn.page": "View the page", "certs.kicker": "Education", "certs.title": "Certifications &amp; mini projects", "cert.label": "Certification", "cert1": "Web development", "cert3": "Introduction to Python", "cert4": "Introduction to cybersecurity", "cert5": "General programming", "cert6": "Web development &amp; writing", "mini1.t": "Sudoku game", "mini1.d": "JavaScript · game logic, music, end screen", "mini2.t": "Calculator", "contact.kicker": "Contact", "contact.title": "Let's work together", "contact.sub": "Describe your project in a few lines: I'll reply within 24 hours with a first proposal.", "step1.t": "You describe your needs", "step1.d": "Type of site, goal, deadline.", "step2.t": "I reply within 24 h", "step2.d": "Questions, advice and a free quote.", "step3.t": "Build &amp; launch", "step3.d": "Updates at every step, then maintenance.", "form.title": "Project request", "opt.tool": "Management tool / dashboard", "opt.redesign": "Redesign of an existing site", "opt.other": "Other", "form.wa": "Send on WhatsApp", "form.mail": "Send by email", "form.note": "Your message opens in WhatsApp or your email app: you check it before sending.", "contact.phone": "Phone", "contact.email": "Email", "contact.avail": "Reply within 24 h · FR · IT · EN · AR", "footer.role": "Web Developer", "form.name": "Your name", "form.type": "Project type", "form.msg": "Your message", "ph.name": "e.g. John Smith", "ph.msg": "Tell me about your business and what you need…", "doc.title": "Naim Bouzoumita — Web Developer", "err.required": "Please enter your name and your message.", "msg.hello": "Hello Naim,", "msg.project": "Project", "msg.subject": "Project request", "hero.title": "Hi, I'm Naim<br><span>Web Developer</span>", "hero.text": "I build modern websites and custom web applications with <strong style=\"color:#fff\">React.js</strong> and <strong style=\"color:#fff\">Node.js</strong>: multilingual business sites, online booking and client management tools.", "about.p1": "My name is <strong>Naim Bouzoumita</strong>, a passionate web developer. I turn real business needs into fast, clear and easy-to-use websites, from business sites to management dashboards.", "about.p2": "I have delivered projects for a <strong>holiday residence in Zarzis (Tunisia)</strong> and a <strong>network of dental clinics (Italy / San Marino)</strong>: multilingual website, price simulator, online booking and automated reminders.", "p2.title": "Il Mondo del Sorriso<br>Request management", "p3.title": "Il Mondo del Sorriso<br>Appointment booking"}, "it": {"nav.about": "Chi sono", "nav.services": "Servizi", "nav.work": "Progetti", "nav.certs": "Certificazioni", "nav.contact": "Contattami", "hero.badge": "Disponibile per nuovi progetti", "hero.cta1": "Guarda i miei progetti", "stat.projects": "Progetti clienti online", "stat.langs": "Lingue gestite (FR / EN / AR)", "stat.countries": "Paesi: Tunisia e Italia", "about.title": "Chi sono?", "about.p3": "Il mio obiettivo: siti che portano clienti, non solo belle pagine.", "about.loc": "Tunisia · Italia (lavoro da remoto)", "about.langs": "Francese, Arabo, Italiano, Inglese", "skills.back": "Back-end e dati", "skills.tools": "Strumenti e deploy", "skills.other": "Altro", "tag.jwt": "Autenticazione JWT", "tag.pay": "Prenotazioni e pagamenti", "tag.multi": "Siti multilingue", "tag.domain": "Nome di dominio", "tag.cyber": "Cybersicurezza (base)", "tag.wa": "Integrazione WhatsApp", "tag.auto": "Automazione", "tag.multilingue": "Multilingue", "tag.booking": "Prenotazione", "services.title": "Cosa posso fare per te", "svc1.t": "Sito vetrina", "svc1.d": "Un sito moderno, veloce e ottimizzato per mobile per presentare la tua attività, in una o più lingue.", "svc2.t": "Prenotazione online", "svc2.d": "Prenotazione di appuntamenti, scelta degli orari, simulatore di prezzi e richieste inviate via WhatsApp o email.", "svc3.t": "Strumenti gestionali", "svc3.d": "Dashboard, gestione delle richieste dei clienti, statistiche e promemoria automatici.", "svc4.t": "SEO e messa online", "svc4.d": "SEO di base, hosting, nome di dominio e manutenzione del sito.", "work.title": "Progetti per clienti", "work.sub": "Progetti reali, online e usati da aziende.", "p1.label": "Sito vetrina · Turismo", "p1.where": "Zarzis, Tunisia", "p1.desc": "Sito ufficiale di una residenza con 12 appartamenti, piscina e vista mare. Presenta la residenza e permette ai clienti di stimare il prezzo del soggiorno prima di prenotare.", "p1.f1": "Sito in tre lingue: francese, inglese, arabo", "p1.f2": "Simulatore di prezzi per notte in base a date e vista", "p1.f3": "Richiesta di prenotazione inviata direttamente su WhatsApp", "p1.f4": "Galleria foto, guida al soggiorno, pagina sulla regione", "btn.site": "Visita il sito", "p2.label": "Applicazione web · Sanità", "p.where.dental": "Cliniche dentali, San Marino / Italia", "p2.desc": "Strumento interno per gestire le richieste dei pazienti provenienti da Google, Meta, Instagram o passaparola, e trasformarle in appuntamenti.", "p2.f1": "Dashboard: andamento a 14 giorni, conversione per canale, costo per appuntamento", "p2.f2": "Inserimento richieste per clinica, canale e trattamento", "p2.f3": "Ricerca, filtri ed esportazione CSV", "p2.f4": "Promemoria automatici via WhatsApp, SMS o email", "btn.demo": "Vedi la demo", "p3.label": "Prenotazione online · Sanità", "p3.desc": "Pagina pubblica dove i pazienti prenotano da soli un appuntamento, collegata allo strumento di gestione delle richieste.", "p3.f1": "Scelta della clinica", "p3.f2": "Griglia orari: liberi, occupati, selezionato", "p3.f3": "Modulo di conferma con tipo di trattamento", "p3.f4": "Conferma immediata a schermo", "btn.page": "Vedi la pagina", "certs.kicker": "Formazione", "certs.title": "Certificazioni e mini progetti", "cert.label": "Certificazione", "cert1": "Sviluppo web", "cert3": "Introduzione a Python", "cert4": "Introduzione alla cybersicurezza", "cert5": "Programmazione generale", "cert6": "Sviluppo web e scrittura", "mini1.t": "Gioco del Sudoku", "mini1.d": "JavaScript · logica di gioco, musica, schermata finale", "mini2.t": "Calcolatrice", "contact.kicker": "Contatti", "contact.title": "Lavoriamo insieme", "contact.sub": "Descrivi il tuo progetto in poche righe: ti rispondo entro 24 ore con una prima proposta.", "step1.t": "Descrivi la tua esigenza", "step1.d": "Tipo di sito, obiettivo, tempistiche.", "step2.t": "Rispondo entro 24 ore", "step2.d": "Domande, consigli e preventivo gratuito.", "step3.t": "Realizzazione e messa online", "step3.d": "Aggiornamenti a ogni fase, poi manutenzione.", "form.title": "Richiesta di progetto", "opt.tool": "Gestionale / dashboard", "opt.redesign": "Restyling di un sito esistente", "opt.other": "Altro", "form.wa": "Invia su WhatsApp", "form.mail": "Invia per email", "form.note": "Il messaggio si apre in WhatsApp o nella tua app email: lo controlli prima di inviarlo.", "contact.phone": "Telefono", "contact.email": "Email", "contact.avail": "Risposta entro 24 ore · FR · IT · EN · AR", "footer.role": "Sviluppatore Web", "form.name": "Il tuo nome", "form.type": "Tipo di progetto", "form.msg": "Il tuo messaggio", "ph.name": "Es. Marco Rossi", "ph.msg": "Parlami della tua attività e di ciò che desideri…", "doc.title": "Naim Bouzoumita — Sviluppatore Web", "err.required": "Inserisci il tuo nome e il tuo messaggio.", "msg.hello": "Ciao Naim,", "msg.project": "Progetto", "msg.subject": "Richiesta di progetto", "hero.title": "Ciao, sono Naim<br><span>Sviluppatore Web</span>", "hero.text": "Realizzo siti web moderni e applicazioni su misura con <strong style=\"color:#fff\">React.js</strong> e <strong style=\"color:#fff\">Node.js</strong>: siti vetrina multilingue, prenotazioni online e strumenti di gestione clienti.", "about.p1": "Mi chiamo <strong>Naim Bouzoumita</strong>, sviluppatore web appassionato. Trasformo le esigenze reali delle aziende in siti veloci, chiari e facili da usare, dal sito vetrina alla dashboard gestionale.", "about.p2": "Ho realizzato progetti per una <strong>residenza turistica a Zarzis (Tunisia)</strong> e per una <strong>rete di cliniche dentali (Italia / San Marino)</strong>: sito multilingue, simulatore di prezzi, prenotazione online e promemoria automatici.", "p2.title": "Il Mondo del Sorriso<br>Gestione richieste", "p3.title": "Il Mondo del Sorriso<br>Prenotazione appuntamenti"}, "ar": {"nav.about": "من أنا", "nav.services": "الخدمات", "nav.work": "أعمالي", "nav.certs": "الشهادات", "nav.contact": "تواصل معي", "hero.badge": "متاح لمشاريع جديدة", "hero.cta1": "شاهد أعمالي", "stat.projects": "مشاريع عملاء منشورة", "stat.langs": "لغات مدعومة (FR / EN / AR)", "stat.countries": "بلدان: تونس وإيطاليا", "about.title": "من أنا؟", "about.p3": "هدفي: مواقع تجلب العملاء، وليس مجرد صفحات جميلة.", "about.loc": "تونس · إيطاليا (عمل عن بُعد)", "about.langs": "الفرنسية، العربية، الإيطالية، الإنجليزية", "skills.back": "الواجهة الخلفية والبيانات", "skills.tools": "الأدوات والنشر", "skills.other": "أخرى", "tag.jwt": "مصادقة JWT", "tag.pay": "الحجوزات والدفع", "tag.multi": "مواقع متعددة اللغات", "tag.domain": "اسم النطاق", "tag.cyber": "الأمن السيبراني (أساسيات)", "tag.wa": "ربط واتساب", "tag.auto": "الأتمتة", "tag.multilingue": "متعدد اللغات", "tag.booking": "حجز", "services.title": "ماذا يمكنني أن أقدّم لك", "svc1.t": "موقع تعريفي", "svc1.d": "موقع حديث وسريع ومتوافق مع الهاتف لتقديم نشاطك، بلغة واحدة أو أكثر.", "svc2.t": "الحجز عبر الإنترنت", "svc2.d": "حجز المواعيد، اختيار الأوقات، محاكي الأسعار وإرسال الطلبات عبر واتساب أو البريد الإلكتروني.", "svc3.t": "أدوات الإدارة", "svc3.d": "لوحات تحكم، متابعة طلبات العملاء، إحصائيات وتذكيرات تلقائية.", "svc4.t": "تحسين محركات البحث والنشر", "svc4.d": "تحسين أساسي لمحركات البحث، استضافة، اسم نطاق وصيانة الموقع.", "work.title": "مشاريع العملاء", "work.sub": "مشاريع حقيقية، منشورة وتستخدمها شركات.", "p1.label": "موقع تعريفي · سياحة", "p1.where": "جرجيس، تونس", "p1.desc": "الموقع الرسمي لإقامة تضم 12 شقة مع مسبح وإطلالة على البحر. يقدّم الإقامة ويتيح للزبائن تقدير سعر إقامتهم قبل الحجز.", "p1.f1": "موقع بثلاث لغات: الفرنسية، الإنجليزية، العربية", "p1.f2": "محاكي أسعار لليلة حسب التواريخ والإطلالة", "p1.f3": "إرسال طلب الحجز مباشرة عبر واتساب", "p1.f4": "معرض صور، دليل الإقامة، صفحة عن المنطقة", "btn.site": "زيارة الموقع", "p2.label": "تطبيق ويب · صحة", "p.where.dental": "عيادات أسنان، سان مارينو / إيطاليا", "p2.desc": "أداة داخلية لإدارة طلبات المرضى القادمة من Google وMeta وInstagram أو التوصيات، وتحويلها إلى مواعيد.", "p2.f1": "لوحة تحكم: اتجاه 14 يوماً، التحويل حسب القناة، تكلفة الموعد", "p2.f2": "تسجيل الطلبات حسب العيادة والقناة ونوع العلاج", "p2.f3": "بحث، تصفية وتصدير CSV", "p2.f4": "تذكيرات تلقائية عبر واتساب أو SMS أو البريد الإلكتروني", "btn.demo": "مشاهدة العرض", "p3.label": "حجز عبر الإنترنت · صحة", "p3.desc": "صفحة عامة يحجز فيها المرضى مواعيدهم بأنفسهم، مرتبطة بأداة إدارة الطلبات.", "p3.f1": "اختيار العيادة", "p3.f2": "جدول المواعيد: متاح، محجوز، محدد", "p3.f3": "نموذج تأكيد مع نوع العلاج", "p3.f4": "تأكيد فوري على الشاشة", "btn.page": "مشاهدة الصفحة", "certs.kicker": "التكوين", "certs.title": "الشهادات والمشاريع الصغيرة", "cert.label": "شهادة", "cert1": "تطوير الويب", "cert3": "مقدمة في Python", "cert4": "مقدمة في الأمن السيبراني", "cert5": "البرمجة العامة", "cert6": "تطوير الويب والكتابة", "mini1.t": "لعبة سودوكو", "mini1.d": "JavaScript · منطق اللعبة، موسيقى، شاشة النهاية", "mini2.t": "آلة حاسبة", "contact.kicker": "اتصل بي", "contact.title": "لنعمل معاً", "contact.sub": "صف مشروعك في بضعة أسطر: سأرد عليك خلال 24 ساعة بعرض أولي.", "step1.t": "تصف احتياجك", "step1.d": "نوع الموقع، الهدف، المدة.", "step2.t": "أرد خلال 24 ساعة", "step2.d": "أسئلة، نصائح وعرض سعر مجاني.", "step3.t": "التنفيذ والنشر", "step3.d": "متابعة في كل مرحلة، ثم الصيانة.", "form.title": "طلب مشروع", "opt.tool": "أداة إدارة / لوحة تحكم", "opt.redesign": "إعادة تصميم موقع موجود", "opt.other": "أخرى", "form.wa": "إرسال عبر واتساب", "form.mail": "إرسال بالبريد الإلكتروني", "form.note": "تُفتح رسالتك في واتساب أو في تطبيق البريد: يمكنك مراجعتها قبل الإرسال.", "contact.phone": "الهاتف", "contact.email": "البريد الإلكتروني", "contact.avail": "رد خلال أقل من 24 ساعة · FR · IT · EN · AR", "footer.role": "مطوّر ويب", "form.name": "اسمك", "form.type": "نوع المشروع", "form.msg": "رسالتك", "ph.name": "مثال: أحمد بن علي", "ph.msg": "حدّثني عن نشاطك وما تحتاجه…", "doc.title": "Naim Bouzoumita — مطوّر ويب", "err.required": "يرجى إدخال اسمك ورسالتك.", "msg.hello": "مرحباً نعيم،", "msg.project": "المشروع", "msg.subject": "طلب مشروع", "hero.title": "مرحباً، أنا نعيم<br><span>مطوّر ويب</span>", "hero.text": "أصمّم مواقع ويب حديثة وتطبيقات مخصّصة باستخدام <strong style=\"color:#fff\">React.js</strong> و<strong style=\"color:#fff\">Node.js</strong>: مواقع تعريفية متعددة اللغات، حجز عبر الإنترنت وأدوات لإدارة العملاء.", "about.p1": "اسمي <strong>Naim Bouzoumita</strong>، مطوّر ويب شغوف. أحوّل الاحتياجات الحقيقية للشركات إلى مواقع سريعة وواضحة وسهلة الاستخدام، من الموقع التعريفي إلى لوحة التحكم.", "about.p2": "أنجزت مشاريع لـ<strong>إقامة سياحية في جرجيس (تونس)</strong> ولـ<strong>شبكة عيادات أسنان (إيطاليا / سان مارينو)</strong>: موقع متعدد اللغات، محاكي أسعار، حجز مواعيد عبر الإنترنت وتذكيرات تلقائية.", "p2.title": "Il Mondo del Sorriso<br>إدارة الطلبات", "p3.title": "Il Mondo del Sorriso<br>حجز المواعيد"}};
+        const LANGS = ['fr', 'en', 'it', 'ar'];
+        let lang = (() => {
+            try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+            const n = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+            return LANGS.includes(n) ? n : 'fr';
+        })();
+        function t(k) { return (I18N[lang] && I18N[lang][k]) ?? I18N.fr[k] ?? k; }
+        function setLang(l) {
+            lang = LANGS.includes(l) ? l : 'fr';
+            const html = document.documentElement;
+            html.lang = lang;
+            html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+            document.title = t('doc.title');
+            document.getElementById('langCur').textContent = lang.toUpperCase();
+            document.querySelectorAll('.lang-menu [data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+            try { localStorage.setItem('lang', lang); } catch (e) {}
+        }
+        (() => {
+            const sw = document.querySelector('.lang-switch');
+            const btn = sw.querySelector('.lang-btn');
+            const close = () => { sw.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const open = sw.classList.toggle('open');
+                btn.setAttribute('aria-expanded', open);
+            });
+            sw.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); close(); }));
+            document.addEventListener('click', (e) => { if (!sw.contains(e.target)) close(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+            setLang(lang);
+        })();
+
         // ---------- Fond animé : réseau de particules ----------
         (() => {
             const canvas = document.getElementById('bg-canvas');
@@ -789,14 +877,14 @@
             const type = document.getElementById('pType').value;
             const msg = document.getElementById('pMessage').value.trim();
             const err = document.getElementById('pError');
-            if (!name || !msg) { err.textContent = 'Merci d’indiquer votre nom et votre message.'; return; }
+            if (!name || !msg) { err.textContent = t('err.required'); return; }
             err.textContent = '';
-            const body = `Bonjour Naim,\n\nProjet : ${type}\n\n${msg}\n\n— ${name}`;
+            const body = `${t('msg.hello')}\n\n${t('msg.project')} : ${type}\n\n${msg}\n\n— ${name}`;
             if (btn.dataset.send === 'wa') {
                 window.open('https://wa.me/393347457989?text=' + encodeURIComponent(body), '_blank');
             } else {
                 location.href = 'mailto:Bouzoumita_Naim@outlook.com?subject=' +
-                    encodeURIComponent(`Demande de projet : ${type} — ${name}`) + '&body=' + encodeURIComponent(body);
+                    encodeURIComponent(`${t('msg.subject')} : ${type} — ${name}`) + '&body=' + encodeURIComponent(body);
             }
         });
     </script>

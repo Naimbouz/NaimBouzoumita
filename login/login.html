@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <script>try{var l=localStorage.getItem('lang');if(l){document.documentElement.lang=l;if(l==='ar')document.documentElement.dir='rtl';}}catch(e){}</script>
   <title>Contact — Naim Bouzoumita</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="ie=edge"><link rel="stylesheet" href="./style.css">
@@ -10,26 +11,26 @@
     
 <div class="container">
     <div class="card">
-        <h1 class="card_title">Votre projet</h1>
-        <p class="card_title-info">Décrivez votre besoin, je réponds sous 24 h.</p>
+        <h1 class="card_title" data-i18n="c.title">Votre projet</h1>
+        <p class="card_title-info" data-i18n="c.sub">Décrivez votre besoin, je réponds sous 24 h.</p>
         <form class="card_form" id="contactForm" novalidate>
             <div class="input">
                 <input type="text" id="cName" class="input_field" autocomplete="name" required />
-                <label class="input_label" for="cName">Votre nom</label>
+                <label class="input_label" for="cName" data-i18n="form.name">Votre nom</label>
             </div>
             <div class="input input_select">
                 <select id="cType" class="input_field">
-                    <option>Site vitrine</option>
-                    <option>Réservation en ligne</option>
-                    <option>Outil de gestion / tableau de bord</option>
-                    <option>Refonte d'un site existant</option>
-                    <option>Autre</option>
+                    <option data-i18n="svc1.t">Site vitrine</option>
+                    <option data-i18n="svc2.t">Réservation en ligne</option>
+                    <option data-i18n="opt.tool">Outil de gestion / tableau de bord</option>
+                    <option data-i18n="opt.redesign">Refonte d'un site existant</option>
+                    <option data-i18n="opt.other">Autre</option>
                 </select>
-                <label class="input_label is_up" for="cType">Type de projet</label>
+                <label class="input_label is_up" for="cType" data-i18n="form.type">Type de projet</label>
             </div>
             <div class="input">
                 <textarea id="cMessage" class="input_field input_area" rows="3" required></textarea>
-                <label class="input_label" for="cMessage">Votre message</label>
+                <label class="input_label" for="cMessage" data-i18n="form.msg">Votre message</label>
             </div>
             <p class="form_error" id="formError"></p>
             <div class="send_row">
@@ -39,19 +40,44 @@
                 </button>
                 <button type="button" class="card_button btn_mail" data-send="mail">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></svg>
-                    E-mail
+                    <span data-i18n="contact.email">E-mail</span>
                 </button>
             </div>
         </form>
         <div class="card_info">
-            <p>Ou directement :
+            <p><span data-i18n="c.direct">Ou directement :</span>
                 <a href="https://wa.me/393347457989" target="_blank" rel="noopener">WhatsApp</a> ·
-                <a href="mailto:Bouzoumita_Naim@outlook.com">E-mail</a> ·
-                <a href="tel:+393347457989">+39 334 745 7989</a>
+                <a href="mailto:Bouzoumita_Naim@outlook.com" data-i18n="contact.email">E-mail</a> ·
+                <a href="tel:+393347457989" dir="ltr">+39 334 745 7989</a>
             </p>
+        </div>
+        <div class="lang_row" role="group" aria-label="Langue / Language">
+            <button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button><button type="button" data-lang="ar">ع</button>
         </div>
     </div>
     <script>
+        var I18N = {"fr": {"c.title": "Votre projet", "c.sub": "Décrivez votre besoin, je réponds sous 24 h.", "form.name": "Votre nom", "form.type": "Type de projet", "form.msg": "Votre message", "svc1.t": "Site vitrine", "svc2.t": "Réservation en ligne", "opt.tool": "Outil de gestion / tableau de bord", "opt.redesign": "Refonte d'un site existant", "opt.other": "Autre", "c.direct": "Ou directement :", "contact.email": "E-mail", "doc.title": "Contact — Naim Bouzoumita", "err.required": "Merci d’indiquer votre nom et votre message.", "msg.hello": "Bonjour Naim,", "msg.project": "Projet", "msg.subject": "Demande de projet"}, "en": {"c.title": "Your project", "c.sub": "Describe your needs, I reply within 24 h.", "form.name": "Your name", "form.type": "Project type", "form.msg": "Your message", "svc1.t": "Business website", "svc2.t": "Online booking", "opt.tool": "Management tool / dashboard", "opt.redesign": "Redesign of an existing site", "opt.other": "Other", "c.direct": "Or directly:", "contact.email": "Email", "doc.title": "Contact — Naim Bouzoumita", "err.required": "Please enter your name and your message.", "msg.hello": "Hello Naim,", "msg.project": "Project", "msg.subject": "Project request"}, "it": {"c.title": "Il tuo progetto", "c.sub": "Descrivi la tua esigenza, rispondo entro 24 ore.", "form.name": "Il tuo nome", "form.type": "Tipo di progetto", "form.msg": "Il tuo messaggio", "svc1.t": "Sito vetrina", "svc2.t": "Prenotazione online", "opt.tool": "Gestionale / dashboard", "opt.redesign": "Restyling di un sito esistente", "opt.other": "Altro", "c.direct": "Oppure direttamente:", "contact.email": "Email", "doc.title": "Contatti — Naim Bouzoumita", "err.required": "Inserisci il tuo nome e il tuo messaggio.", "msg.hello": "Ciao Naim,", "msg.project": "Progetto", "msg.subject": "Richiesta di progetto"}, "ar": {"c.title": "مشروعك", "c.sub": "صف احتياجك، أرد خلال 24 ساعة.", "form.name": "اسمك", "form.type": "نوع المشروع", "form.msg": "رسالتك", "svc1.t": "موقع تعريفي", "svc2.t": "الحجز عبر الإنترنت", "opt.tool": "أداة إدارة / لوحة تحكم", "opt.redesign": "إعادة تصميم موقع موجود", "opt.other": "أخرى", "c.direct": "أو مباشرة:", "contact.email": "البريد الإلكتروني", "doc.title": "تواصل — Naim Bouzoumita", "err.required": "يرجى إدخال اسمك ورسالتك.", "msg.hello": "مرحباً نعيم،", "msg.project": "المشروع", "msg.subject": "طلب مشروع"}};
+        var LANGS = ['fr', 'en', 'it', 'ar'];
+        var lang = (function () {
+            try { var s = localStorage.getItem('lang'); if (LANGS.indexOf(s) > -1) return s; } catch (e) {}
+            var n = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+            return LANGS.indexOf(n) > -1 ? n : 'fr';
+        })();
+        function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.fr[k] || k; }
+        function setLang(l) {
+            lang = LANGS.indexOf(l) > -1 ? l : 'fr';
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = t(el.dataset.i18n); });
+            document.title = t('doc.title');
+            document.querySelectorAll('.lang_row [data-lang]').forEach(function (b) { b.classList.toggle('active', b.dataset.lang === lang); });
+            try { localStorage.setItem('lang', lang); } catch (e) {}
+        }
+        document.querySelectorAll('.lang_row [data-lang]').forEach(function (b) {
+            b.addEventListener('click', function () { setLang(b.dataset.lang); });
+        });
+        setLang(lang);
+
         (function () {
             var WA = '393347457989';
             var MAIL = 'Bouzoumita_Naim@outlook.com';
@@ -64,16 +90,16 @@
                 var type = document.getElementById('cType').value;
                 var msg = document.getElementById('cMessage').value.trim();
                 if (!name || !msg) {
-                    err.textContent = 'Merci d’indiquer votre nom et votre message.';
+                    err.textContent = t('err.required');
                     return;
                 }
                 err.textContent = '';
-                var body = 'Bonjour Naim,\n\nProjet : ' + type + '\n\n' + msg + '\n\n— ' + name;
+                var body = t('msg.hello') + '\n\n' + t('msg.project') + ' : ' + type + '\n\n' + msg + '\n\n— ' + name;
                 if (btn.dataset.send === 'wa') {
                     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(body), '_blank');
                 } else {
                     window.location.href = 'mailto:' + MAIL +
-                        '?subject=' + encodeURIComponent('Demande de projet : ' + type + ' — ' + name) +
+                        '?subject=' + encodeURIComponent(t('msg.subject') + ' : ' + type + ' — ' + name) +
                         '&body=' + encodeURIComponent(body);
                 }
             });

@@ -396,3 +396,40 @@ body {
   .fish, .fish-shadow { width: 560px; }
   .rabbit { width: 40px; height: 40px; }
 }
+
+/* ---------- Choix de la langue ---------- */
+.lang_row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 4px 0 8px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  position: relative;
+  z-index: 3;
+}
+.lang_row button {
+  border: 0;
+  background: transparent;
+  color: #8597a3;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.lang_row button:hover { color: #ff5050; }
+.lang_row button.active {
+  background: linear-gradient(#ff6100, #ff5050);
+  color: #fff;
+}
+
+/* Arabe (de droite à gauche) */
+[dir="rtl"] .input_select .input_field {
+  background-position: left 4px center;
+  padding-right: 0;
+  padding-left: 24px;
+}
+.card_info a[href^="tel"] { white-space: nowrap; unicode-bidi: isolate; }
