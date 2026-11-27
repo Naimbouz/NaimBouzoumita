@@ -292,6 +292,19 @@
         .foot .socials { margin: 0; }
         .foot .socials a { width: 38px; height: 38px; }
 
+        /* ---------- Fond animé ---------- */
+        .bg-fx { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        #bg-canvas { width: 100%; height: 100%; display: block; }
+        .orb {
+            position: absolute; border-radius: 50%; filter: blur(90px); opacity: .22;
+            will-change: transform;
+        }
+        .orb-1 { width: 520px; height: 520px; background: var(--accent); top: -160px; left: -140px; animation: orb1 26s ease-in-out infinite alternate; }
+        .orb-2 { width: 460px; height: 460px; background: var(--accent-2); bottom: -180px; right: -120px; animation: orb2 32s ease-in-out infinite alternate; }
+        @keyframes orb1 { to { transform: translate(45vw, 35vh) scale(1.15); } }
+        @keyframes orb2 { to { transform: translate(-40vw, -40vh) scale(.9); } }
+        .container, footer { position: relative; z-index: 1; }
+
         /* Reveal animation */
         .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
         .reveal.show { opacity: 1; transform: none; }
@@ -330,13 +343,26 @@
             .stat strong { font-size: 1.6em; }
             .mini img { width: 80px; height: 64px; }
         }
+        @media (max-width: 600px) {
+            .orb { filter: blur(70px); opacity: .18; }
+            .orb-1 { width: 300px; height: 300px; }
+            .orb-2 { width: 280px; height: 280px; }
+        }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
+            .orb { animation: none; }
             .reveal { opacity: 1; transform: none; transition: none; }
         }
     </style>
 </head>
 <body>
+
+    <!-- Fond animé (particules + halos) -->
+    <div class="bg-fx" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <canvas id="bg-canvas"></canvas>
+    </div>
 
     <!-- ===== Header ===== -->
     <header>
@@ -681,6 +707,71 @@
     </footer>
 
     <script>
+        // ---------- Fond animé : réseau de particules ----------
+        (() => {
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const mouse = { x: -9999, y: -9999 };
+            let w, h, dpr, points = [], raf = null;
+
+            function init() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = canvas.clientWidth; h = canvas.clientHeight;
+                canvas.width = w * dpr; canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const count = Math.round(Math.min(90, (w * h) / (w < 600 ? 16000 : 14000)));
+                points = Array.from({ length: count }, () => ({
+                    x: Math.random() * w, y: Math.random() * h,
+                    vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+                    r: Math.random() * 1.6 + .6
+                }));
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                const maxD = w < 600 ? 110 : 140;
+                for (let i = 0; i < points.length; i++) {
+                    const p = points[i];
+                    if (!reduce) {
+                        p.x += p.vx; p.y += p.vy;
+                        if (p.x < 0 || p.x > w) p.vx *= -1;
+                        if (p.y < 0 || p.y > h) p.vy *= -1;
+                        // légère attraction vers la souris
+                        const mx = mouse.x - p.x, my = mouse.y - p.y, md = Math.hypot(mx, my);
+                        if (md < 180) { p.x += mx * .006; p.y += my * .006; }
+                    }
+                    for (let j = i + 1; j < points.length; j++) {
+                        const q = points[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+                        if (d < maxD) {
+                            ctx.strokeStyle = `rgba(110, 140, 255, ${(1 - d / maxD) * .22})`;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+                        }
+                    }
+                    const md = Math.hypot(mouse.x - p.x, mouse.y - p.y);
+                    if (md < 180) {
+                        ctx.strokeStyle = `rgba(150, 120, 255, ${(1 - md / 180) * .35})`;
+                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+                    }
+                    ctx.fillStyle = 'rgba(170, 190, 255, .7)';
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+                }
+                if (!reduce) raf = requestAnimationFrame(draw);
+            }
+
+            function start() { if (!raf) draw(); }
+            function stop() { cancelAnimationFrame(raf); raf = null; }
+
+            let t;
+            window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { init(); if (reduce) draw(); }, 150); });
+            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+            window.addEventListener('mouseout', () => { mouse.x = mouse.y = -9999; });
+            document.addEventListener('visibilitychange', () => document.hidden ? stop() : (!reduce && start()));
+
+            init(); draw();
+        })();
+
         document.getElementById('year').textContent = new Date().getFullYear();
         const io = new IntersectionObserver((entries) => {
             entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
