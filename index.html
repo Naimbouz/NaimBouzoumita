@@ -1,527 +1,599 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <title>Bouzoumita_Naim</title>
+    <meta name="description" content="Naim Bouzoumita — Développeur web freelance. Sites vitrines, réservation en ligne et outils de gestion sur mesure.">
+    <title>Naim Bouzoumita — Développeur Web</title>
     <link rel="shortcut icon" type="image/png" href="images/logo2.png">
-    <style>@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #070b1a;
+            --bg-2: #0d1328;
+            --card: #121a35;
+            --line: rgba(255, 255, 255, 0.08);
+            --text: #e8ecf8;
+            --muted: #9aa5c4;
+            --accent: #3a6cf4;
+            --accent-2: #7c4dff;
+            --green: #25d366;
+        }
 
-        *{
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
             font-family: 'Poppins', sans-serif;
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth; 
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
         }
-        
-        
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; display: block; }
+        .container { width: min(1150px, 100% - 32px); margin-inline: auto; }
+
+        /* ---------- Header ---------- */
         header {
-            background-color: #f0f0f0;
-            width: 100%;
-            position: fixed;
-            z-index: 999;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 2px 20px ;
+            position: fixed; inset: 0 0 auto 0; z-index: 100;
+            background: rgba(7, 11, 26, 0.75);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
         }
-        
-        .logo{
-            text-decoration: none;
-            color: #3a6cf4;
-            text-transform: uppercase;
-            font-weight: 700;
-            font-size: 1.8em;
-            width: 120px ;
-         
+        .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+        .nav .logo img { width: 110px; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { color: var(--muted); font-weight: 500; transition: color .3s; }
+        .nav-links a:hover { color: #fff; }
+        .nav-cta {
+            background: var(--accent); color: #fff !important;
+            padding: 8px 18px; border-radius: 999px;
         }
-        
-        .navigation a{
-            color: #3a6cf4;
-            text-decoration: none;
-            font-size: 1.1em;
-            font-weight: 500;
-            padding-left: 60px;
+        .menu-btn { display: none; background: none; border: 0; color: #fff; font-size: 1.5em; cursor: pointer; }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding-top: 70px;
+            background:
+                linear-gradient(120deg, rgba(7, 11, 26, .95) 30%, rgba(7, 11, 26, .6)),
+                url(images/bg3.jpg) center / cover fixed;
         }
-        
-        .navigation a:hover{
-            color: #601cfc;
-            color:rgb(0, 0, 0);
-            background:rgba(49, 21, 177, 0.438);
-            padding: 2.5075em 3.1875em;
-            transition: 0.5s;
-            text-transform: uppercase;
+        .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+        .badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: .85em; color: var(--muted);
+            border: 1px solid var(--line); border-radius: 999px;
+            padding: 6px 14px; margin-bottom: 20px;
         }
-        
-        section {
-            padding: 100px 200px;
+        .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+        .hero h1 { font-size: clamp(2.2em, 5vw, 3.6em); line-height: 1.15; font-weight: 800; }
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
         }
-        
-        .main {
-            width: 100%;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            background: url(images/bg3.jpg) no-repeat;
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
+        .hero p { color: var(--muted); font-size: 1.1em; margin: 20px 0 32px; max-width: 560px; }
+        .btns { display: flex; flex-wrap: wrap; gap: 14px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 13px 26px; border-radius: 12px; font-weight: 600;
+            transition: transform .3s, box-shadow .3s, background .3s;
         }
-        .ml{
-            text-decoration: none;
+        .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #fff; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(58, 108, 244, .4); }
+        .btn-ghost { border: 1px solid var(--line); color: #fff; }
+        .btn-ghost:hover { background: rgba(255, 255, 255, .06); }
+        .socials { display: flex; gap: 14px; margin-top: 36px; }
+        .socials a {
+            width: 44px; height: 44px; display: grid; place-items: center;
+            border: 1px solid var(--line); border-radius: 50%;
+            color: var(--muted); transition: all .3s;
         }
-        .main h2 {
-            color: #fff;
-            font-size: 1.4em;
-            font-weight: 500;
+        .socials a:hover { color: #fff; background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+
+        .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .stat {
+            background: rgba(18, 26, 53, .7); border: 1px solid var(--line);
+            border-radius: 16px; padding: 24px; backdrop-filter: blur(6px);
         }
-        
-        .main h2 span {
-            display: inline-block;
-            margin-top: 10px;
-            color: #4e9eff;
-            font-size: 3em;
-            font-weight: 600;
+        .stat strong { display: block; font-size: 2.2em; font-weight: 800; color: #fff; }
+        .stat span { color: var(--muted); font-size: .9em; }
+
+        /* ---------- Sections ---------- */
+        section { padding: 100px 0; }
+        .section-head { text-align: center; margin-bottom: 56px; }
+        .section-head .kicker { color: var(--accent); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: .85em; }
+        .section-head h2 { font-size: clamp(1.8em, 3.5vw, 2.5em); font-weight: 800; margin-top: 6px; }
+        .section-head p { color: var(--muted); max-width: 620px; margin: 12px auto 0; }
+        .alt { background: var(--bg-2); }
+
+        /* About */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+        .about-text p { color: var(--muted); margin-bottom: 16px; }
+        .about-text p strong { color: var(--text); }
+        .info-list { list-style: none; margin-top: 24px; display: grid; gap: 12px; }
+        .info-list li { display: flex; gap: 12px; align-items: center; color: var(--muted); }
+        .info-list i { color: var(--accent); width: 20px; text-align: center; }
+        .skills { display: grid; gap: 22px; }
+        .skill-group h4 { font-size: .95em; margin-bottom: 10px; }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            font-size: .85em; padding: 6px 14px; border-radius: 999px;
+            background: rgba(58, 108, 244, .12); color: #a9c0ff; border: 1px solid rgba(58, 108, 244, .25);
         }
-        
-        .main h3 {
-            color: #fff;
-            font-size: 2em;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-top: 10px;
-            margin-bottom: 30px;
+
+        /* Services */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        .service {
+            background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+            padding: 30px; transition: transform .3s, border-color .3s;
         }
-        
-        .main-btn {
-            color: #fff;
-            background-color: #3a6cf4;
-            text-decoration: none;
-            font-size: 1.1em;
-            font-weight: 600;
-            display: inline-block;
-            padding: 0.9375em 2.1875em;
-            letter-spacing: 1px;
-            border-radius: 15px;
-            margin-bottom: 40px;
-            transition: 0.7s ease;
+        .service:hover { transform: translateY(-6px); border-color: rgba(58, 108, 244, .5); }
+        .service .ico {
+            width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center;
+            font-size: 1.4em; color: #fff; margin-bottom: 18px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
         }
-        
-        .main-btn:hover {
-            background-color: #0a49f6;
-            transform: scale(1.1);
+        .service h3 { font-size: 1.15em; margin-bottom: 8px; }
+        .service p { color: var(--muted); font-size: .95em; }
+
+        /* Featured projects */
+        .project {
+            display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;
+            margin-bottom: 90px;
         }
-        
-        .social-icons a {
-            color: #fff;
-            font-size: 1.7em;
-            padding-right: 30px;
+        .project:last-child { margin-bottom: 0; }
+        .project.reverse .browser { order: 2; }
+        .browser {
+            background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+            overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .45);
+            transition: transform .4s;
         }
-        
-        
-        
-        .title {
-            display: flex;
-            justify-content: center;
-            color: #3a6cf4;
-            font-size: 2.2em;
-            font-weight: 800;
-            margin-bottom: 30px;
+        .browser:hover { transform: translateY(-6px) rotate(-.4deg); }
+        .browser-bar {
+            display: flex; align-items: center; gap: 6px; padding: 10px 14px;
+            background: #0b1124; border-bottom: 1px solid var(--line);
         }
-        
-        .content {
-            display: flex;
-            justify-content: center;
-            flex-direction: row;
-            flex-wrap: wrap;
+        .browser-bar i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+        .browser-bar i:nth-child(1) { background: #ff5f57; }
+        .browser-bar i:nth-child(2) { background: #febc2e; }
+        .browser-bar i:nth-child(3) { background: #28c840; }
+        .browser-bar span {
+            flex: 1; margin-left: 10px; font-size: .75em; color: var(--muted);
+            background: rgba(255, 255, 255, .05); border-radius: 6px; padding: 3px 10px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
-        
-        .card {
-            background-color: #fff;
-            width: 26.25em;
-            box-shadow: 0 5px 25px rgba(1 1 1 / 15%);
-            border-radius: 10px;
-            padding: 25px;
-            margin: 15px;
-            transition: 0.7s ease;
+        .browser-body { aspect-ratio: 16 / 10; position: relative; overflow: hidden; }
+        .browser-body img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Mock screens (CSS previews) */
+        .mock { position: absolute; inset: 0; padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: .7em; }
+        .mock-dental { background: linear-gradient(160deg, #e9f6fb, #f8fbff); color: #12324a; }
+        .mock-row { display: flex; gap: 10px; }
+        .mock-kpi { flex: 1; background: #fff; border-radius: 10px; padding: 10px; box-shadow: 0 4px 12px rgba(18, 50, 74, .08); }
+        .mock-kpi b { display: block; font-size: 1.6em; color: #0c8ec2; }
+        .mock-chart { flex: 1; background: #fff; border-radius: 10px; padding: 12px; display: flex; align-items: flex-end; gap: 6px; box-shadow: 0 4px 12px rgba(18, 50, 74, .08); }
+        .mock-chart span { flex: 1; background: linear-gradient(#22b8e6, #0c8ec2); border-radius: 4px 4px 0 0; }
+        .mock-title { font-weight: 700; font-size: 1.3em; display: flex; align-items: center; gap: 8px; }
+        .mock-title i { color: #0c8ec2; }
+        .mock-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; flex: 1; }
+        .mock-slots span { background: #fff; border: 1px solid #cfe6f1; border-radius: 6px; display: grid; place-items: center; font-weight: 600; color: #0c8ec2; }
+        .mock-slots span.off { background: #eef2f5; color: #a3b1bc; border-color: transparent; text-decoration: line-through; }
+        .mock-slots span.on { background: #0c8ec2; color: #fff; }
+        .mock-btn { align-self: flex-end; background: #0c8ec2; color: #fff; border-radius: 8px; padding: 6px 14px; font-weight: 600; }
+
+        .project-meta .label {
+            display: inline-block; font-size: .8em; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 10px;
         }
-        
-        .card:hover {
-            transform: scale(1.1);
-            background-color: rgba(0, 255, 255, 0.425);
+        .project-meta h3 { font-size: 1.8em; font-weight: 800; line-height: 1.2; }
+        .project-meta .where { color: var(--muted); font-size: .95em; margin: 6px 0 16px; }
+        .project-meta > p { color: var(--muted); margin-bottom: 18px; }
+        .features { list-style: none; display: grid; gap: 8px; margin-bottom: 22px; }
+        .features li { display: flex; gap: 10px; color: var(--text); font-size: .95em; }
+        .features i { color: var(--green); margin-top: 5px; font-size: .85em; }
+        .project-meta .tags { margin-bottom: 26px; }
+
+        /* Certifications & mini projects */
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .cert {
+            background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+            transition: transform .3s, border-color .3s;
         }
-        
-        .card .icon {
-            color: #3a6cf4;
-            font-size: 8em;
-            text-align: center;
+        .cert:hover { transform: translateY(-5px); border-color: rgba(58, 108, 244, .5); }
+        .cert img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; background: #fff; }
+        .cert div { padding: 14px 16px; }
+        .cert h4 { font-size: 1em; }
+        .cert p { color: var(--muted); font-size: .85em; }
+
+        .mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 70px; }
+        .mini { display: flex; gap: 18px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; transition: border-color .3s; }
+        .mini:hover { border-color: rgba(58, 108, 244, .5); }
+        .mini img { width: 110px; height: 80px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+        .mini h4 { font-size: 1.05em; }
+        .mini p { color: var(--muted); font-size: .85em; }
+        .mini .go { margin-left: auto; color: var(--accent); }
+        .sub-title { font-size: 1.3em; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .sub-title i { color: var(--accent); }
+
+        /* Contact */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        .contact-card {
+            background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+            padding: 28px; text-align: center; transition: transform .3s, border-color .3s;
         }
-        
-        .info {
-            text-align: center;
+        .contact-card:hover { transform: translateY(-5px); border-color: rgba(58, 108, 244, .5); }
+        .contact-card i { font-size: 1.8em; color: var(--accent); margin-bottom: 12px; }
+        .contact-card.wa i { color: var(--green); }
+        .contact-card h4 { margin-bottom: 4px; }
+        .contact-card p { color: var(--muted); font-size: .95em; word-break: break-word; }
+        .cta-box {
+            margin-top: 48px; text-align: center; padding: 48px 24px; border-radius: 24px;
+            background: linear-gradient(135deg, rgba(58, 108, 244, .25), rgba(124, 77, 255, .25));
+            border: 1px solid rgba(124, 77, 255, .3);
         }
-        
-        .info h3{
-            color: #3a6cf4;
-            font-size: 1.2em;
-            font-weight: 700;
-            margin: 10px;
-        }
-        
-        .projects {
-            background-color: #000016;
-        }
-        
-        .projects .content{
-            margin-top: 30px;
-        }
-        
-        .project-card {
-            background-color: #fff;
-            border: 1px solid #fff;
-            min-height: 14em;
-            width: 23em;
-            overflow: hidden;
-            border-radius: 10px;
-            margin: 20px;
-            transition: 0.7s ease;
-        }
-        
-        .project-card:hover {
-           transform: scale(1.1);
-        }
-        
-        .project-card:hover .project-image {
-            opacity: 0.9;
-         }
-        
-        .project-image img{
-            width: 100%
-        }
-        
-        .project-info {
-            padding: 1em;
-        }
-        
-        .project-category {
-            font-size: 0.8em;
-            color: #000;
-        }
-        
-        .project-title {
-            display: flex;
-            justify-content: space-between;
-            text-transform: uppercase;
-            font-weight: 800;
-            margin-top: 10px;
-        }
-        
-        .more-details {
-            text-decoration: none;
-            color: #3a6cf4;
-        }
-        
-        .more-details:hover {
-            color: #601cfc;
-        }
-        
-        .contact .icon{
-            font-size: 4.5em;
-        }
-        
-        .contact .info h3 {
-            color: #000;
-        }
-        
-        .contact .info p {
-            font-size: 1.5em;
-        }
-        
-        .footer {
-            background-color: #000016;
-            color: #fff;
-            padding: 2em;
-            display: flex;
-            justify-content: space-between;
-        }
-        
-        .footer-title {
-            font-size: 1.3em;
-            font-weight: 600;
-        }
-        
-        .footer-title span {
-            color: #3a6cf4;
-        }
-        
-        .footer .social-icons a{
-            font-size: 1.3em;
-            padding: 0 12px 0 0;
-        }
-        
-        @media (max-width:1023px){
-            header{
-                padding: 12px 20px;
+        .cta-box h3 { font-size: 1.6em; margin-bottom: 8px; }
+        .cta-box p { color: var(--muted); margin-bottom: 24px; }
+        .cta-box .btns { justify-content: center; }
+
+        footer { border-top: 1px solid var(--line); padding: 28px 0; }
+        .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: .9em; }
+        .foot b { color: var(--accent); }
+        .foot .socials { margin: 0; }
+        .foot .socials a { width: 38px; height: 38px; }
+
+        /* Reveal animation */
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+        .reveal.show { opacity: 1; transform: none; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .menu-btn { display: block; }
+            .nav-links {
+                position: absolute; top: 70px; left: 0; right: 0; flex-direction: column; gap: 0;
+                background: var(--bg-2); border-bottom: 1px solid var(--line);
+                max-height: 0; overflow: hidden; transition: max-height .4s;
             }
-        
-            .navigation a{
-                padding-left: 10px;
-            }
-        
-            .title{
-                font-size: 1.8em;
-            }
-        
-            section{
-                padding: 80px 20px;
-            }
-        
-            .main-content h2{
-                font-size: 1em;
-            }
-        
-            .main-content h3{
-                font-size: 1.6em;
-            }
-        
-            .content{
-                flex-direction: column;
-                align-items: center;
-            }
-        
+            .nav-links.open { max-height: 400px; }
+            .nav-links li a { display: block; padding: 14px 24px; }
+            .nav-cta { border-radius: 0; }
+            .hero-grid, .about-grid, .project { grid-template-columns: 1fr; gap: 32px; }
+            .project.reverse .browser { order: 0; }
+            .hero { background-attachment: scroll; }
+            section { padding: 72px 0; }
         }
-        
-        @media (max-width:641px){
-            body{
-                font-size: 12px;
-            }
-        
-            .main-content h2{
-                font-size: 0.8em;
-            }
-        
-            .main-content h3{
-                font-size: 1.4em;
-            }
+        @media (max-width: 480px) {
+            .hero-stats { grid-template-columns: 1fr 1fr; }
+            .stat { padding: 16px; }
+            .stat strong { font-size: 1.6em; }
+            .mini img { width: 80px; height: 64px; }
         }
-        
-        @media (max-width:300px){
-            body{
-                font-size: 10px;
-             
-            }
-        }</style>
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+    </style>
 </head>
 <body>
 
+    <!-- ===== Header ===== -->
     <header>
-        <a href="#" ><img src="images/logo2.png" class="logo"></a>
-        <nav class="navigation">
-            <a href="#">Home</a>
-            <a href="#services">Services</a>
-            <a href="#projects">Projects</a>
-            <a href="login/login.html">Contact</a>
-        </nav>
+        <div class="container nav">
+            <a href="#" class="logo"><img src="images/logo2.png" alt="Logo Naim Bouzoumita"></a>
+            <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+            <ul class="nav-links" onclick="this.classList.remove('open')">
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#work">Réalisations</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact" class="nav-cta">Me contacter</a></li>
+            </ul>
+        </div>
     </header>
 
-
-    <section class="main">
-        <div>
-            <h2>Hello, I'm Naim<br><span>web-developer</span></h2>
-            <h3>I build static & dynamic websites</h3>
-            <a href="#projects" class="main-btn">View my work</a>
-            <div class="social-icons">
-               <a href="https://www.linkedin.com/in/bouzoumita-naim-3082a8231/"><i class="fab fa-linkedin"></i></a>
-                <a href="https://www.facebook.com/naizo.zo"><i class="fab fa-facebook"></i></a>
-                <a href="https://www.instagram.com/naim_bouz/?hl=fr" target="blanc"><i class="fab fa-instagram"></i></a>
-                <a href="http://api.whatsapp.com/send/?phone=393347457989&text&type=phone_number&app_absent=0" target="blanc"><i class="fab fa-whatsapp"></i></a>
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="badge"><span class="dot"></span> Disponible pour de nouveaux projets</span>
+                <h1>Bonjour, je suis Naim<br><span>Développeur Web</span></h1>
+                <p>Je conçois des sites web modernes et des applications sur mesure pour les entreprises : sites vitrines multilingues, réservation en ligne et outils de gestion clients.</p>
+                <div class="btns">
+                    <a href="#work" class="btn btn-primary"><i class="fas fa-rocket"></i> Voir mes réalisations</a>
+                    <a href="#contact" class="btn btn-ghost"><i class="fas fa-paper-plane"></i> Me contacter</a>
+                </div>
+                <div class="socials">
+                    <a href="https://www.linkedin.com/in/bouzoumita-naim-3082a8231/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.facebook.com/naizo.zo" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/naim_bouz/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/393347457989" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><strong>3</strong><span>Projets clients en ligne</span></div>
+                <div class="stat"><strong>3</strong><span>Langues gérées (FR / EN / AR)</span></div>
+                <div class="stat"><strong>6+</strong><span>Certifications</span></div>
+                <div class="stat"><strong>2</strong><span>Pays : Tunisie &amp; Italie</span></div>
             </div>
         </div>
     </section>
 
-    <section class="cards" id="services">
-        <h2 class="title">Services</h2>
-        <div class="content">
-            <div class="card">
-                <div class="icon">
-                    <i class="fas fa-edit"></i>
-                </div>
-                <div class="info">
-                    <h3>Script Writing</h3>
-                    <p>Research and write scripts for different topics that can then be directly recorded for video production</p>
-                </div>
+    <!-- ===== About ===== -->
+    <section id="about">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="kicker">À propos</span>
+                <h2>Qui suis-je ?</h2>
             </div>
-            <div class="card">
-                <div class="icon">
-                    <i class="fas fa-video"></i>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p>Je m'appelle <strong>Naim Bouzoumita</strong>, développeur web passionné. Je transforme les besoins réels des entreprises en sites rapides, clairs et faciles à utiliser, du site vitrine au tableau de bord de gestion.</p>
+                    <p>J'ai réalisé des projets pour une <strong>résidence touristique à Zarzis (Tunisie)</strong> et pour un <strong>réseau de cliniques dentaires (Italie / Saint-Marin)</strong> : site multilingue, simulateur de tarifs, prise de rendez-vous en ligne et automatisation des rappels.</p>
+                    <p>Mon objectif : des sites qui apportent des clients, pas seulement de jolies pages.</p>
+                    <ul class="info-list">
+                        <li><i class="fas fa-map-marker-alt"></i> Tunisie · Italie (travail à distance)</li>
+                        <li><i class="fas fa-language"></i> Français, Arabe, Italien, Anglais</li>
+                        <li><i class="fas fa-envelope"></i> Bouzoumita_Naim@outlook.com</li>
+                    </ul>
                 </div>
-                <div class="info">
-                    <h3>Video Production</h3>
-                    <p>Record and shoot videos taking into consideration proper settings, followed by production & post-production work</p>
-                </div>
-            </div>
-            <div class="card">
-                <div class="icon">
-                    <i class="fas fa-graduation-cap"></i>
-                </div>
-                <div class="info">
-                    <h3>Curriculum Development</h3>
-                    <p>Develop complete curriculums for various technical topics to produce digital transformative courses</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="projects" id="projects">
-        <h2 class="title">Projects & certification</h2>
-        <div class="content">
-               <div class="project-card">
-                <div class="project-image">
-                    <img src="images/booking.png" />
-                </div>
-                <div class="project-info">
-                    <p class="project-category">residence ilyess</p>
-                    <strong class="project-title">
-                        <span>Hotel Booking</span>
-                        <a href="https://residenceilyes.com/" class="more-details" target="blank">More details</a>
-                    </strong>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/coding.png" />
-                </div>
-                <div class="project-info">
-                    <p class="project-category">coding in genaral certification</p>
-                    <strong class="project-title">
-                        <span>Dev Books</span>
-                        <a href="#" class="more-details">More details</a>
-                    </strong>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/dev.png" />
-                </div>
-                <div class="project-info">
-                    <p class="project-category">Script Writing & web-developer</p>
-                    <strong class="project-title">
-                        <span>Dev web</span>
-                        <a href="#" class="more-details">More details</a>
-                    </strong>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/python.png" />
-                </div>
-                <div class="project-info">
-                    <p class="project-category">intro python & python certification</p>
-                    <strong class="project-title">
-                        <span>Dev py</span>
-                        <a href="#" class="more-details">More details</a>
-                    </strong>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/htmlcss.png" />
-                </div>
-                <div class="project-info">
-                    <p class="project-category">html & css</p>
-                    <strong class="project-title">
-                        <span>Dev html&css</span>
-                        <a href="#" class="more-details">More details</a>
-                    </strong>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/cyber.png" />
-                </div>
-                <div class="project-info">
-                    <p class="project-category">certification in intro cyber security</p>
-                    <strong class="project-title">
-                        <span>Dev security</span>
-                        <a href="#" class="more-details">More details</a>
-                    </strong>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/web.png" />
-                </div>
-                <div class="project-info">
-                    <p class="project-category">sertification in web developping</p>
-                    <strong class="project-title">
-                        <span>websites</span>
-                        <a href="#" class="more-details">More details</a>
-                    </strong>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image">
-                 <a href="./calcul/calculatrice.html" target="blank">  <img src="images/calc4.png" /></a>
-                </div>
-                <div class="project-info">
-                    <p class="project-category">mini-project-calcilator</p>
-                    <strong class="project-title">
-                        <span>Dev security</span>
-                        <a href="#" class="more-details">More details</a>
-                    </strong>
-                </div>
-            </div>
-            <div class="project-card">
-                <div class="project-image">
-                 <a href="./sudoku-final/sudoku-final.html"  target="blank">   <img src="images/sud.png" /></a>
-                </div>
-                <div class="project-info">
-                    <p class="project-category">mini-project-sudoku</p>
-                    <strong class="project-title">
-                        <span>sydoku-game</span>
-                        <a href="#" class="more-details">More details</a>
-                    </strong>
+                <div class="skills reveal">
+                    <div class="skill-group">
+                        <h4><i class="fas fa-code"></i> Front-end</h4>
+                        <div class="tags">
+                            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+                            <span class="tag">Responsive design</span><span class="tag">UI / UX</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h4><i class="fas fa-server"></i> Back-end &amp; données</h4>
+                        <div class="tags">
+                            <span class="tag">Node.js</span><span class="tag">API REST</span><span class="tag">Python</span>
+                            <span class="tag">Formulaires &amp; réservations</span><span class="tag">Export CSV</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h4><i class="fas fa-tools"></i> Outils &amp; déploiement</h4>
+                        <div class="tags">
+                            <span class="tag">Git &amp; GitHub</span><span class="tag">Render</span><span class="tag">Nom de domaine</span>
+                            <span class="tag">SEO</span><span class="tag">Sites multilingues</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h4><i class="fas fa-shield-alt"></i> Autres</h4>
+                        <div class="tags">
+                            <span class="tag">Cybersécurité (bases)</span><span class="tag">Intégration WhatsApp</span><span class="tag">Automatisation</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="cards contact" id="contact">
-        <h2 class="title">Let's work together</h2>
-        <div class="content">
-            <div class="card">
-                <div class="icon">
-                    <i class="fas fa-phone"></i>
-                </div>
-                <div class="info">
-                    <h3>Phone</h3>
-                    <p>+21626405096</p>
-                </div>
+    <!-- ===== Services ===== -->
+    <section id="services" class="alt">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="kicker">Services</span>
+                <h2>Ce que je peux faire pour vous</h2>
             </div>
-            <div class="card">
-                <div class="icon">
-                    <i class="fas fa-envelope"></i>
+            <div class="services-grid">
+                <div class="service reveal">
+                    <div class="ico"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Site vitrine</h3>
+                    <p>Un site moderne, rapide et adapté au mobile pour présenter votre activité, en une ou plusieurs langues.</p>
                 </div>
-                <div class="info">
-                    <h3>Email</h3>
-                    <p> <a href="https://outlook.live.com/mail/0/" class="ml" target="blanc">Bouzoumita_Naim@outlook.com</a></p>
+                <div class="service reveal">
+                    <div class="ico"><i class="fas fa-calendar-check"></i></div>
+                    <h3>Réservation en ligne</h3>
+                    <p>Prise de rendez-vous, choix de créneaux, simulateur de prix et demandes envoyées par WhatsApp ou e-mail.</p>
+                </div>
+                <div class="service reveal">
+                    <div class="ico"><i class="fas fa-chart-line"></i></div>
+                    <h3>Outils de gestion</h3>
+                    <p>Tableaux de bord, suivi des demandes clients, statistiques et rappels automatiques.</p>
+                </div>
+                <div class="service reveal">
+                    <div class="ico"><i class="fas fa-search"></i></div>
+                    <h3>SEO &amp; mise en ligne</h3>
+                    <p>Référencement de base, hébergement, nom de domaine et maintenance de votre site.</p>
                 </div>
             </div>
         </div>
     </section>
-    
-    <footer class="footer">
-        <p class="footer-title">Copyrights2020-2021@ <span>BOUZOMITA_Naim</span></p>
-        <div class="social-icons">
-            <a href="#"><i class="fab fa-linkedin"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-youtube"></i></a>
+
+    <!-- ===== Featured work ===== -->
+    <section id="work">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="kicker">Réalisations</span>
+                <h2>Projets clients</h2>
+                <p>Des projets réels, en ligne et utilisés par des entreprises.</p>
+            </div>
+
+            <!-- Résidence Ilyès -->
+            <article class="project reveal">
+                <a href="https://www.residenceilyes.com/" target="_blank" rel="noopener" class="browser">
+                    <div class="browser-bar"><i></i><i></i><i></i><span>residenceilyes.com</span></div>
+                    <div class="browser-body"><img src="images/booking.png" alt="Aperçu du site Résidence Ilyès"></div>
+                </a>
+                <div class="project-meta">
+                    <span class="label">Site vitrine · Tourisme</span>
+                    <h3>Résidence Ilyès</h3>
+                    <p class="where"><i class="fas fa-map-marker-alt"></i> Zarzis, Tunisie</p>
+                    <p>Site officiel d'une résidence de 12 appartements avec piscine et vue mer. Le site présente la résidence et permet aux clients d'estimer le prix de leur séjour avant de réserver.</p>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> Site trilingue : Français, Anglais, Arabe</li>
+                        <li><i class="fas fa-check"></i> Simulateur de tarifs par nuit selon les dates et la vue</li>
+                        <li><i class="fas fa-check"></i> Demande de réservation envoyée directement sur WhatsApp</li>
+                        <li><i class="fas fa-check"></i> Galerie photos, guide du séjour, page de la région</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Multilingue</span><span class="tag">SEO</span>
+                    </div>
+                    <a href="https://www.residenceilyes.com/" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Voir le site</a>
+                </div>
+            </article>
+
+            <!-- Il Mondo del Sorriso — Dashboard -->
+            <article class="project reverse reveal">
+                <a href="https://projet-hlwc.onrender.com/" target="_blank" rel="noopener" class="browser">
+                    <div class="browser-bar"><i></i><i></i><i></i><span>projet-hlwc.onrender.com</span></div>
+                    <div class="browser-body">
+                        <div class="mock mock-dental">
+                            <div class="mock-title"><i class="fas fa-tooth"></i> Il Mondo del Sorriso · Richieste</div>
+                            <div class="mock-row">
+                                <div class="mock-kpi">Richieste<b>128</b></div>
+                                <div class="mock-kpi">Conversione<b>34%</b></div>
+                                <div class="mock-kpi">Promemoria<b>56</b></div>
+                            </div>
+                            <div class="mock-chart">
+                                <span style="height:35%"></span><span style="height:55%"></span><span style="height:40%"></span>
+                                <span style="height:70%"></span><span style="height:60%"></span><span style="height:85%"></span>
+                                <span style="height:65%"></span><span style="height:90%"></span><span style="height:75%"></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                <div class="project-meta">
+                    <span class="label">Application web · Santé</span>
+                    <h3>Il Mondo del Sorriso<br>Gestion des demandes</h3>
+                    <p class="where"><i class="fas fa-map-marker-alt"></i> Cliniques dentaires, Saint-Marin / Italie</p>
+                    <p>Outil interne pour gérer les demandes de patients venant de Google, Meta, Instagram ou du bouche-à-oreille, et transformer ces demandes en rendez-vous.</p>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> Tableau de bord : tendance sur 14 jours, conversion par canal, coût par rendez-vous</li>
+                        <li><i class="fas fa-check"></i> Saisie des demandes par clinique, canal et type de soin</li>
+                        <li><i class="fas fa-check"></i> Recherche, filtres et export CSV</li>
+                        <li><i class="fas fa-check"></i> Rappels automatiques par WhatsApp, SMS ou e-mail</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Dashboard</span><span class="tag">Automatisation</span><span class="tag">Render</span>
+                    </div>
+                    <a href="https://projet-hlwc.onrender.com/" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Voir la démo</a>
+                </div>
+            </article>
+
+            <!-- Il Mondo del Sorriso — Prenota -->
+            <article class="project reveal">
+                <a href="https://projet-hlwc.onrender.com/prenota.html" target="_blank" rel="noopener" class="browser">
+                    <div class="browser-bar"><i></i><i></i><i></i><span>projet-hlwc.onrender.com/prenota.html</span></div>
+                    <div class="browser-body">
+                        <div class="mock mock-dental">
+                            <div class="mock-title"><i class="fas fa-calendar-alt"></i> Prenota un appuntamento</div>
+                            <div class="mock-slots">
+                                <span>09:00</span><span class="off">09:30</span><span>10:00</span><span class="on">10:30</span><span>11:00</span>
+                                <span class="off">14:00</span><span>14:30</span><span>15:00</span><span class="off">15:30</span><span>16:00</span>
+                                <span>16:30</span><span class="off">17:00</span><span>17:30</span><span>18:00</span><span class="off">18:30</span>
+                            </div>
+                            <div class="mock-btn">Conferma prenotazione</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="project-meta">
+                    <span class="label">Réservation en ligne · Santé</span>
+                    <h3>Il Mondo del Sorriso<br>Prise de rendez-vous</h3>
+                    <p class="where"><i class="fas fa-map-marker-alt"></i> Cliniques dentaires, Saint-Marin / Italie</p>
+                    <p>Page publique où les patients réservent eux-mêmes un rendez-vous, reliée à l'outil de gestion des demandes.</p>
+                    <ul class="features">
+                        <li><i class="fas fa-check"></i> Choix de la clinique</li>
+                        <li><i class="fas fa-check"></i> Grille de créneaux : libres, occupés, sélectionné</li>
+                        <li><i class="fas fa-check"></i> Formulaire de confirmation avec type de soin</li>
+                        <li><i class="fas fa-check"></i> Confirmation immédiate à l'écran</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">API</span><span class="tag">Réservation</span>
+                    </div>
+                    <a href="https://projet-hlwc.onrender.com/prenota.html" target="_blank" rel="noopener" class="btn btn-primary"><i class="fas fa-external-link-alt"></i> Voir la page</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ===== Certifications & mini projects ===== -->
+    <section id="certifications" class="alt">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="kicker">Formation</span>
+                <h2>Certifications &amp; mini-projets</h2>
+            </div>
+
+            <h3 class="sub-title reveal"><i class="fas fa-award"></i> Certifications</h3>
+            <div class="cert-grid">
+                <div class="cert reveal"><img src="images/web.png" alt=""><div><h4>Développement web</h4><p>Certification</p></div></div>
+                <div class="cert reveal"><img src="images/htmlcss.png" alt=""><div><h4>HTML &amp; CSS</h4><p>Certification</p></div></div>
+                <div class="cert reveal"><img src="images/python.png" alt=""><div><h4>Introduction à Python</h4><p>Certification</p></div></div>
+                <div class="cert reveal"><img src="images/cyber.png" alt=""><div><h4>Introduction à la cybersécurité</h4><p>Certification</p></div></div>
+                <div class="cert reveal"><img src="images/coding.png" alt=""><div><h4>Programmation générale</h4><p>Certification</p></div></div>
+                <div class="cert reveal"><img src="images/dev.png" alt=""><div><h4>Développement web &amp; rédaction</h4><p>Certification</p></div></div>
+            </div>
+
+            <div class="mini-grid">
+                <a href="./sudoku-final/sudoku-final.html" target="_blank" class="mini reveal">
+                    <img src="images/sud.png" alt="Jeu de Sudoku">
+                    <div><h4>Jeu de Sudoku</h4><p>JavaScript · logique de jeu, musique, écran de fin</p></div>
+                    <i class="fas fa-arrow-right go"></i>
+                </a>
+                <a href="./calcul/calculatrice.html" target="_blank" class="mini reveal">
+                    <img src="images/calc4.png" alt="Calculatrice">
+                    <div><h4>Calculatrice</h4><p>HTML · CSS · JavaScript</p></div>
+                    <i class="fas fa-arrow-right go"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="kicker">Contact</span>
+                <h2>Travaillons ensemble</h2>
+                <p>Vous avez un projet de site ou d'application ? Écrivez-moi, je réponds rapidement.</p>
+            </div>
+            <div class="contact-grid">
+                <a href="https://wa.me/393347457989" target="_blank" rel="noopener" class="contact-card wa reveal">
+                    <i class="fab fa-whatsapp"></i><h4>WhatsApp</h4><p>+39 334 745 7989</p>
+                </a>
+                <a href="tel:+21626405096" class="contact-card reveal">
+                    <i class="fas fa-phone"></i><h4>Téléphone</h4><p>+216 26 405 096</p>
+                </a>
+                <a href="mailto:Bouzoumita_Naim@outlook.com" class="contact-card reveal">
+                    <i class="fas fa-envelope"></i><h4>E-mail</h4><p>Bouzoumita_Naim@outlook.com</p>
+                </a>
+                <a href="https://www.linkedin.com/in/bouzoumita-naim-3082a8231/" target="_blank" rel="noopener" class="contact-card reveal">
+                    <i class="fab fa-linkedin"></i><h4>LinkedIn</h4><p>Bouzoumita Naim</p>
+                </a>
+            </div>
+            <div class="cta-box reveal">
+                <h3>Prêt à lancer votre projet ?</h3>
+                <p>Site vitrine, réservation en ligne ou outil de gestion : parlons-en.</p>
+                <div class="btns">
+                    <a href="https://wa.me/393347457989" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-whatsapp"></i> Discuter sur WhatsApp</a>
+                    <a href="login/login.html" class="btn btn-ghost"><i class="fas fa-user"></i> Espace contact</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container foot">
+            <p>© <span id="year">2026</span> <b>Naim Bouzoumita</b> · Développeur Web</p>
+            <div class="socials">
+                <a href="https://www.linkedin.com/in/bouzoumita-naim-3082a8231/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/naizo.zo" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/naim_bouz/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/393347457989" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
         </div>
     </footer>
 
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    </script>
 </body>
 </html>
