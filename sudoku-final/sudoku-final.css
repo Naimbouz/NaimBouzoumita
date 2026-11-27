@@ -1734,3 +1734,13 @@ html, body {
     }
   }
   }
+/* ---------- Responsive ---------- */
+#sudoku_menu { list-style: none; text-align: center; padding: 0; }
+@media (max-width: 900px) {
+    body { overflow-x: hidden; overflow-y: auto; height: auto; min-height: 100vh; }
+    .restart {
+        left: 0;
+        margin: 10px auto 16px;
+        width: auto;
+    }
+}

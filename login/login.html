@@ -10,16 +10,22 @@
     
 <div class="container">
     <div class="card">
-        <h1 class="card_title">Contactez-moi</h1>
-        <p class="card_title-info">Écrivez votre message, je réponds rapidement.</p>
+        <h1 class="card_title">Votre projet</h1>
+        <p class="card_title-info">Décrivez votre besoin, je réponds sous 24 h.</p>
         <form class="card_form" id="contactForm" novalidate>
             <div class="input">
-                <input type="text" id="cName" class="input_field" required />
+                <input type="text" id="cName" class="input_field" autocomplete="name" required />
                 <label class="input_label" for="cName">Votre nom</label>
             </div>
-            <div class="input">
-                <input type="text" id="cSubject" class="input_field" placeholder=" " />
-                <label class="input_label" for="cSubject">Sujet (site, réservation…)</label>
+            <div class="input input_select">
+                <select id="cType" class="input_field">
+                    <option>Site vitrine</option>
+                    <option>Réservation en ligne</option>
+                    <option>Outil de gestion / tableau de bord</option>
+                    <option>Refonte d'un site existant</option>
+                    <option>Autre</option>
+                </select>
+                <label class="input_label is_up" for="cType">Type de projet</label>
             </div>
             <div class="input">
                 <textarea id="cMessage" class="input_field input_area" rows="3" required></textarea>
@@ -41,7 +47,7 @@
             <p>Ou directement :
                 <a href="https://wa.me/393347457989" target="_blank" rel="noopener">WhatsApp</a> ·
                 <a href="mailto:Bouzoumita_Naim@outlook.com">E-mail</a> ·
-                <a href="tel:+21626405096">Appeler</a>
+                <a href="tel:+393347457989">+39 334 745 7989</a>
             </p>
         </div>
     </div>
@@ -55,20 +61,19 @@
                 var btn = e.target.closest('[data-send]');
                 if (!btn) return;
                 var name = document.getElementById('cName').value.trim();
-                var subject = document.getElementById('cSubject').value.trim();
+                var type = document.getElementById('cType').value;
                 var msg = document.getElementById('cMessage').value.trim();
                 if (!name || !msg) {
                     err.textContent = 'Merci d’indiquer votre nom et votre message.';
                     return;
                 }
                 err.textContent = '';
-                var body = 'Bonjour Naim,\n\n' + msg + '\n\n— ' + name;
+                var body = 'Bonjour Naim,\n\nProjet : ' + type + '\n\n' + msg + '\n\n— ' + name;
                 if (btn.dataset.send === 'wa') {
-                    var text = (subject ? '*' + subject + '*\n' : '') + body;
-                    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank');
+                    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(body), '_blank');
                 } else {
                     window.location.href = 'mailto:' + MAIL +
-                        '?subject=' + encodeURIComponent(subject || ('Contact de ' + name)) +
+                        '?subject=' + encodeURIComponent('Demande de projet : ' + type + ' — ' + name) +
                         '&body=' + encodeURIComponent(body);
                 }
             });

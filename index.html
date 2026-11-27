@@ -56,12 +56,12 @@
         /* ---------- Hero ---------- */
         .hero {
             min-height: 100vh; display: flex; align-items: center;
-            padding-top: 70px;
+            padding: 110px 0 60px;
             background:
                 linear-gradient(120deg, rgba(7, 11, 26, .95) 30%, rgba(7, 11, 26, .6)),
                 url(images/bg3.jpg) center / cover fixed;
         }
-        .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+        .hero-grid { display: grid; grid-template-columns: minmax(0, 660px); }
         .badge {
             display: inline-flex; align-items: center; gap: 8px;
             font-size: .85em; color: var(--muted);
@@ -93,13 +93,13 @@
         }
         .socials a:hover { color: #fff; background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
 
-        .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 36px; }
         .stat {
             background: rgba(18, 26, 53, .7); border: 1px solid var(--line);
-            border-radius: 16px; padding: 24px; backdrop-filter: blur(6px);
+            border-radius: 16px; padding: 16px; backdrop-filter: blur(6px);
         }
-        .stat strong { display: block; font-size: 2.2em; font-weight: 800; color: #fff; }
-        .stat span { color: var(--muted); font-size: .9em; }
+        .stat strong { display: block; font-size: 1.8em; font-weight: 800; color: #fff; }
+        .stat span { color: var(--muted); font-size: .8em; line-height: 1.4; display: block; }
 
         /* ---------- Sections ---------- */
         section { padding: 100px 0; }
@@ -238,6 +238,54 @@
         .cta-box p { color: var(--muted); margin-bottom: 24px; }
         .cta-box .btns { justify-content: center; }
 
+        .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
+        .steps li { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+        .steps span {
+            flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+            font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        }
+        .steps h4 { font-size: 1em; }
+        .steps p { color: var(--muted); font-size: .88em; }
+
+        .contact-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: start; }
+        .contact-form { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: grid; gap: 16px; }
+        .contact-form h3 { font-size: 1.2em; display: flex; align-items: center; gap: 10px; }
+        .contact-form h3 i { color: var(--accent); }
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .contact-form label { display: grid; gap: 6px; font-size: .9em; color: var(--muted); font-weight: 500; }
+        .contact-form input, .contact-form select, .contact-form textarea {
+            width: 100%; font: inherit; font-size: 1rem; color: var(--text);
+            background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .contact-form textarea { resize: vertical; min-height: 120px; }
+        .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+            outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(58, 108, 244, .25);
+        }
+        .contact-form select option { background: var(--bg-2); }
+        .form-error { color: #ff6b6b; font-size: .9em; min-height: 1.2em; margin: -6px 0; }
+        .send-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+        .send-btns .btn { flex: 1 1 200px; justify-content: center; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+        .send-btns .btn-ghost { border: 1px solid var(--line); background: transparent; }
+        .btn-wa { background: var(--green); color: #fff; }
+        .btn-wa:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(37, 211, 102, .35); }
+        .form-note { color: var(--muted); font-size: .8em; }
+        .form-note i { color: var(--accent); margin-right: 4px; }
+
+        .contact-side { display: grid; gap: 12px; }
+        .contact-line {
+            display: flex; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--line);
+            border-radius: 16px; padding: 16px 18px; transition: border-color .3s, transform .3s;
+        }
+        .contact-line:hover { border-color: rgba(58, 108, 244, .5); transform: translateX(4px); }
+        .contact-line i { font-size: 1.4em; color: var(--accent); width: 28px; text-align: center; }
+        .contact-line.wa i { color: var(--green); }
+        .contact-line div { min-width: 0; }
+        .contact-line h4 { font-size: .95em; }
+        .contact-line p { color: var(--muted); font-size: .88em; overflow-wrap: anywhere; }
+        .availability { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .85em; padding: 8px 4px; }
+        .availability .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); flex-shrink: 0; }
+
         footer { border-top: 1px solid var(--line); padding: 28px 0; }
         .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: .9em; }
         .foot b { color: var(--accent); }
@@ -261,8 +309,20 @@
             .nav-cta { border-radius: 0; }
             .hero-grid, .about-grid, .project { grid-template-columns: 1fr; gap: 32px; }
             .project.reverse .browser { order: 0; }
-            .hero { background-attachment: scroll; }
+            .hero { background-attachment: scroll; background-position: 72% center; padding-bottom: 40px; }
             section { padding: 72px 0; }
+            .steps, .contact-layout { grid-template-columns: 1fr; }
+            .section-head { margin-bottom: 36px; }
+            .project { margin-bottom: 64px; }
+            .project-meta .btn { width: 100%; justify-content: center; }
+        }
+        @media (max-width: 600px) {
+            .field-row { grid-template-columns: 1fr; }
+            .contact-form { padding: 20px; }
+            .hero .btns .btn { flex: 1 1 100%; justify-content: center; }
+            .project-meta h3 { font-size: 1.5em; }
+            .mini { flex-wrap: wrap; }
+            .hero-stats { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 480px) {
             .hero-stats { grid-template-columns: 1fr 1fr; }
@@ -310,12 +370,12 @@
                     <a href="https://www.instagram.com/naim_bouz/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                     <a href="https://wa.me/393347457989" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                 </div>
-            </div>
-            <div class="hero-stats">
-                <div class="stat"><strong>3</strong><span>Projets clients en ligne</span></div>
-                <div class="stat"><strong>3</strong><span>Langues gérées (FR / EN / AR)</span></div>
-                <div class="stat"><strong>6+</strong><span>Certifications</span></div>
-                <div class="stat"><strong>2</strong><span>Pays : Tunisie &amp; Italie</span></div>
+                <div class="hero-stats">
+                    <div class="stat"><strong>3</strong><span>Projets clients en ligne</span></div>
+                    <div class="stat"><strong>3</strong><span>Langues gérées (FR / EN / AR)</span></div>
+                    <div class="stat"><strong>6+</strong><span>Certifications</span></div>
+                    <div class="stat"><strong>2</strong><span>Pays : Tunisie &amp; Italie</span></div>
+                </div>
             </div>
         </div>
     </section>
@@ -549,29 +609,61 @@
             <div class="section-head reveal">
                 <span class="kicker">Contact</span>
                 <h2>Travaillons ensemble</h2>
-                <p>Vous avez un projet de site ou d'application ? Écrivez-moi, je réponds rapidement.</p>
+                <p>Décrivez votre projet en quelques lignes : je vous réponds sous 24 h avec une première proposition.</p>
             </div>
-            <div class="contact-grid">
-                <a href="https://wa.me/393347457989" target="_blank" rel="noopener" class="contact-card wa reveal">
-                    <i class="fab fa-whatsapp"></i><h4>WhatsApp</h4><p>+39 334 745 7989</p>
-                </a>
-                <a href="tel:+21626405096" class="contact-card reveal">
-                    <i class="fas fa-phone"></i><h4>Téléphone</h4><p>+216 26 405 096</p>
-                </a>
-                <a href="mailto:Bouzoumita_Naim@outlook.com" class="contact-card reveal">
-                    <i class="fas fa-envelope"></i><h4>E-mail</h4><p>Bouzoumita_Naim@outlook.com</p>
-                </a>
-                <a href="https://www.linkedin.com/in/bouzoumita-naim-3082a8231/" target="_blank" rel="noopener" class="contact-card reveal">
-                    <i class="fab fa-linkedin"></i><h4>LinkedIn</h4><p>Bouzoumita Naim</p>
-                </a>
-            </div>
-            <div class="cta-box reveal">
-                <h3>Prêt à lancer votre projet ?</h3>
-                <p>Site vitrine, réservation en ligne ou outil de gestion : parlons-en.</p>
-                <div class="btns">
-                    <a href="https://wa.me/393347457989" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-whatsapp"></i> Discuter sur WhatsApp</a>
-                    <a href="login/login.html" class="btn btn-ghost"><i class="fas fa-pen"></i> Écrire un message</a>
-                </div>
+
+            <!-- Étapes -->
+            <ol class="steps reveal">
+                <li><span>1</span><div><h4>Vous décrivez votre besoin</h4><p>Type de site, objectif, délai.</p></div></li>
+                <li><span>2</span><div><h4>Je réponds sous 24 h</h4><p>Questions, conseils et devis gratuit.</p></div></li>
+                <li><span>3</span><div><h4>Réalisation &amp; mise en ligne</h4><p>Suivi à chaque étape, puis maintenance.</p></div></li>
+            </ol>
+
+            <div class="contact-layout">
+                <!-- Formulaire -->
+                <form class="contact-form reveal" id="projectForm" novalidate>
+                    <h3><i class="fas fa-paper-plane"></i> Demande de projet</h3>
+                    <div class="field-row">
+                        <label>Votre nom
+                            <input type="text" id="pName" autocomplete="name" placeholder="Ex. Marco Rossi" required>
+                        </label>
+                        <label>Type de projet
+                            <select id="pType">
+                                <option>Site vitrine</option>
+                                <option>Réservation en ligne</option>
+                                <option>Outil de gestion / tableau de bord</option>
+                                <option>Refonte d'un site existant</option>
+                                <option>Autre</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>Votre message
+                        <textarea id="pMessage" rows="5" placeholder="Parlez-moi de votre activité et de ce que vous souhaitez…" required></textarea>
+                    </label>
+                    <p class="form-error" id="pError" role="alert"></p>
+                    <div class="send-btns">
+                        <button type="button" class="btn btn-wa" data-send="wa"><i class="fab fa-whatsapp"></i> Envoyer sur WhatsApp</button>
+                        <button type="button" class="btn btn-ghost" data-send="mail"><i class="fas fa-envelope"></i> Envoyer par e-mail</button>
+                    </div>
+                    <p class="form-note"><i class="fas fa-lock"></i> Votre message s'ouvre dans WhatsApp ou votre messagerie : vous le vérifiez avant de l'envoyer.</p>
+                </form>
+
+                <!-- Coordonnées -->
+                <aside class="contact-side reveal">
+                    <a href="https://wa.me/393347457989" target="_blank" rel="noopener" class="contact-line wa">
+                        <i class="fab fa-whatsapp"></i><div><h4>WhatsApp</h4><p>+39 334 745 7989</p></div>
+                    </a>
+                    <a href="tel:+393347457989" class="contact-line">
+                        <i class="fas fa-phone"></i><div><h4>Téléphone</h4><p>+39 334 745 7989</p></div>
+                    </a>
+                    <a href="mailto:Bouzoumita_Naim@outlook.com" class="contact-line">
+                        <i class="fas fa-envelope"></i><div><h4>E-mail</h4><p>Bouzoumita_Naim@outlook.com</p></div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/bouzoumita-naim-3082a8231/" target="_blank" rel="noopener" class="contact-line">
+                        <i class="fab fa-linkedin"></i><div><h4>LinkedIn</h4><p>Bouzoumita Naim</p></div>
+                    </a>
+                    <div class="availability"><span class="dot"></span> Réponse en moins de 24 h · FR · IT · EN · AR</div>
+                </aside>
             </div>
         </div>
     </section>
@@ -594,6 +686,25 @@
             entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
         }, { threshold: 0.12 });
         document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        // Formulaire de demande de projet → WhatsApp ou e-mail
+        document.getElementById('projectForm').addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-send]');
+            if (!btn) return;
+            const name = document.getElementById('pName').value.trim();
+            const type = document.getElementById('pType').value;
+            const msg = document.getElementById('pMessage').value.trim();
+            const err = document.getElementById('pError');
+            if (!name || !msg) { err.textContent = 'Merci d’indiquer votre nom et votre message.'; return; }
+            err.textContent = '';
+            const body = `Bonjour Naim,\n\nProjet : ${type}\n\n${msg}\n\n— ${name}`;
+            if (btn.dataset.send === 'wa') {
+                window.open('https://wa.me/393347457989?text=' + encodeURIComponent(body), '_blank');
+            } else {
+                location.href = 'mailto:Bouzoumita_Naim@outlook.com?subject=' +
+                    encodeURIComponent(`Demande de projet : ${type} — ${name}`) + '&body=' + encodeURIComponent(body);
+            }
+        });
     </script>
 </body>
 </html>
