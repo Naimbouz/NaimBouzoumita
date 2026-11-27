@@ -297,3 +297,56 @@ a:hover {
   height: 50px;
   fill: #fff;
 }
+/* ---------- Formulaire de contact ---------- */
+.input_area {
+  resize: none;
+  line-height: 22px;
+  padding-top: 6px;
+  font-family: inherit;
+}
+.input_field:not(:placeholder-shown) + .input_label {
+  color: #665856;
+  transform: translateY(-25px);
+}
+.input_field:not(:placeholder-shown) {
+  border-bottom-color: #665856;
+}
+.form_error {
+  color: #ff5050;
+  font-size: 13px;
+  min-height: 16px;
+  margin: 8px 0 0;
+}
+.send_row {
+  display: flex;
+  gap: 10px;
+}
+.send_row .card_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 0 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.send_row .card_button svg {
+  width: 18px;
+  height: 18px;
+  fill: #fff;
+}
+.btn_wa {
+  background: linear-gradient(#2ee06f, #1ebe5a);
+  box-shadow: 0 2px 12px -3px #1ebe5a;
+}
+.btn_wa:hover {
+  box-shadow: 0 2px 2px -3px #1ebe5a;
+}
+.card_info a {
+  color: #ff5050;
+  font-weight: 500;
+}
+.card_info a:hover {
+  color: #ff6100;
+}
